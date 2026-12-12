@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Oy qahramonlari — PDP JUNIOR</title>
+
+<link href="static/css/main.css?v=10" rel="stylesheet"/>
+<meta content="PDP Junior oy qahramonlari — umumiy, yo‘nalish va filiallar bo‘yicha eng faol o‘quvchilar." name="description"/>
+<meta content="#002930" name="theme-color"/>
+<link href="static/img/pdp-junior-icon.png" rel="icon" type="image/png"/>
+<link href="static/css/refinements.css?v=10" rel="stylesheet"/>
+<link href="static/css/heroes-portal.css?v=10" rel="stylesheet"/>
+<link href="static/css/global-controls.css?v=10" rel="stylesheet"/>
+<link href="static/css/mobile-fixes.css?v=10" rel="stylesheet"/>
+<link rel="stylesheet" href="static/css/orbit.css?v=10">
+ <script src="static/js/orbit.js?v=10" defer></script>
+ <link rel="stylesheet" href="static/css/upgrade.css?v=10"><link rel="stylesheet" href="static/css/polish-10.css?v=10.3">
+<script src="static/js/polish-10.js?v=10" defer></script>
+</head>
+<body id="junior" data-page="heroes" class="heroes-portal-page heroes-public-page">
+<script src="static/js/launch.js?v=10"></script>
+<a class="skip-link" href="#main-content">Asosiy tarkibga o‘tish</a>
+<div class="toast" id="toast"></div>
+<div aria-hidden="true" aria-label="Mobil menyu" class="mnav" id="mnav" role="navigation">
+<button aria-label="Menyuni yopish" class="mnav-close" onclick="closemob()" type="button">×</button>
+<a href="index.html" onclick="closemob()">🏠 Bosh sahifa</a>
+<a href="about.html" onclick="closemob()">ℹ️ Biz haqimizda</a>
+<a aria-current="page" href="heroes.html" onclick="closemob()">🏆 Oy qahramonlari</a>
+<a href="gallery.html" onclick="closemob()">🖼️ Galereya</a>
+<a href="contact.html" onclick="closemob()">📞 Aloqa</a>
+</div>
+<nav>
+<a class="logo" href="index.html">
+<img decoding="async" alt="PDP Junior logotipi" class="logo-img" src="static/img/pdp-junior-logo.png"/>
+<div class="logo-text"><strong>PDP Junior</strong><span>Academy</span></div>
+</a>
+<div class="nav-links">
+<a href="index.html">Bosh sahifa</a>
+<a href="about.html">Biz haqimizda</a>
+<a aria-current="page" class="active" href="heroes.html">Oy qahramonlari</a>
+<a href="gallery.html">Galereya</a>
+<a href="contact.html">Aloqa</a>
+</div>
+<div class="nav-acts">
+<a class="btn btn-o" href="login.html" style="text-decoration:none">Kirish</a>
+<button aria-controls="mnav" aria-expanded="false" aria-label="Menyuni ochish" class="burger" onclick="togglemob()" type="button"><span></span><span></span><span></span></button>
+</div>
+</nav>
+<main class="public-main heroes-public-main" id="main-content">
+<div class="heroes-portal-content">
+<section class="heroes-dashboard-hero ani-1" aria-labelledby="heroes-title">
+<div class="heroes-dashboard-glow heroes-dashboard-glow-one"></div><div class="heroes-dashboard-glow heroes-dashboard-glow-two"></div>
+<div class="heroes-dashboard-copy">
+<span class="heroes-dashboard-kicker"><i></i> PDP Junior Heroes</span>
+<h2 id="heroes-title">Oy qahramonlari</h2>
+<p>Bilim, intizom, faollik va natijasi bilan boshqalarga namuna bo‘lgan o‘quvchilarni e’tirof etamiz.</p>
+</div>
+<div class="heroes-month-summary" aria-label="Faol oy ma’lumoti">
+<span>Faol oy</span><strong id="summary-month">Avgust 2026</strong><hr/>
+<div class="heroes-count"><b id="summary-count">—</b><em id="summary-count-label">umumiy qahramon</em></div>
+<small id="summary-note">Umumiy natija bo‘yicha</small>
+</div>
+</section>
+
+<section class="heroes-toolbar ani-2" aria-label="Oy qahramonlari filtrlari">
+<div class="heroes-filter-group heroes-month-filter">
+<span class="heroes-filter-label">Oy</span>
+<div class="heroes-month-picker" id="heroes-month-picker">
+<button aria-controls="heroes-month-menu" aria-expanded="false" class="heroes-month-trigger" id="heroes-month-trigger" type="button">
+<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M8 3v4M16 3v4M3 10h18"></path></svg>
+<span id="heroes-selected-month">Avgust 2026</span>
+<svg aria-hidden="true" class="heroes-month-chevron" viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"></path></svg>
+</button>
+<div aria-label="12 oydan birini tanlang" class="heroes-month-menu" id="heroes-month-menu" role="listbox" hidden></div>
+</div>
+</div>
+<div class="heroes-filter-group">
+<span class="heroes-filter-label">Ko‘rinish</span>
+<div class="heroes-segments" id="heroes-view-tabs" role="tablist" aria-label="Ko‘rinish tanlash">
+<button aria-selected="true" class="is-active" data-view="all" role="tab" type="button">Umumiy</button>
+<button aria-selected="false" data-view="directions" role="tab" type="button">Yo‘nalish</button>
+<button aria-selected="false" data-view="branches" role="tab" type="button">Filial</button>
+</div>
+</div>
+<label class="heroes-search" for="heroes-search-input">
+<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<span class="sr-only">Qahramonni qidirish</span>
+<input autocomplete="off" id="heroes-search-input" placeholder="Qahramonni qidiring..." type="search"/>
+</label>
+</section>
+
+<section class="heroes-panel heroes-results-panel ani-3" aria-labelledby="heroes-results-title">
+<div class="heroes-section-heading">
+<div><span class="heroes-eyebrow" id="heroes-results-eyebrow">Tanlangan oy natijalari</span><h3 id="heroes-results-title">Umumiy oy qahramonlari</h3></div>
+<div class="heroes-result-count" id="heroes-result-count">—</div>
+</div>
+<div class="showcase-carousel heroes-carousel" id="heroesCarousel">
+<div class="showcase-viewport heroes-viewport">
+<div aria-live="polite" class="heroes-cards-track showcase-track" id="heroes-cards-track" tabindex="0"></div>
+<div aria-hidden="true" class="showcase-fade showcase-fade-left"></div>
+<div aria-hidden="true" class="showcase-fade showcase-fade-right"></div>
+<button aria-label="Oldingi qahramonlar" class="showcase-arrow showcase-arrow-prev" id="heroesPrev" type="button"><span aria-hidden="true">‹</span></button>
+<button aria-label="Keyingi qahramonlar" class="showcase-arrow showcase-arrow-next" id="heroesNext" type="button"><span aria-hidden="true">›</span></button>
+</div>
+</div>
+<div class="heroes-pagination-scroll" id="heroes-pagination" aria-label="Qahramonlar sahifalari"></div>
+<div class="heroes-empty" id="heroes-empty" hidden><span>🔎</span><strong>Qahramon topilmadi</strong><p>Qidiruv matnini o‘zgartirib ko‘ring.</p></div>
+</section>
+</div>
+</main>
+<footer id="site-footer">
+<div class="fgrid">
+<div class="fbrand"><a aria-label="PDP Junior bosh sahifasi" class="footer-logo footer-brand-lockup" href="index.html"><img decoding="async" alt="PDP Junior" class="footer-wordmark" src="static/img/pdp-junior-logo-on-dark.png"/></a><p>Bolalar uchun IT va robototexnika bo‘yicha zamonaviy akademiya. 5,000+ o'quvchi, 50+ mentor, bir nechta filial.</p><div class="fsocials"><a aria-label="Telefon qilish" class="sbtn social-link" href="tel:+998787777477">☎️</a><a aria-label="Telegram" class="sbtn social-link" href="https://t.me/pdp_junior" rel="noopener noreferrer" target="_blank">✈️</a></div></div>
+<div class="fcol"><h4>Kurslar</h4><ul><li><a href="index.html#courses">Scratch</a></li><li><a href="index.html#courses">Python</a></li><li><a href="index.html#courses">Frontend</a></li><li><a href="index.html#courses">Robototexnika</a></li></ul></div>
+<div class="fcol"><h4>Kompaniya</h4><ul><li><a href="about.html">Biz haqimizda</a></li><li><a href="heroes.html">Oy qahramonlari</a></li><li><a href="gallery.html">Galereya</a></li><li><a href="index.html#branches">Filiallar</a></li><li><a href="contact.html">Bog'lanish</a></li></ul></div>
+<div class="fcol"><h4>Aloqa</h4><ul><li><a href="tel:+998787777477">+998 78 777-74-77</a></li><li><a href="https://t.me/pdp_junior" rel="noopener noreferrer" target="_blank">Telegram: @pdp_junior</a></li><li><span style="color:rgba(255,255,255,.76);font-weight:700">Ish vaqti: 09:00–18:00</span></li></ul></div>
+</div>
+<div class="fbot"><p>© <span data-current-year="">2026</span> PDP JUNIOR. Barcha huquqlar himoyalangan. 💛</p><p>Privacy Policy · Foydalanish shartlari</p></div>
+</footer>
+<button aria-controls="chatwin" aria-expanded="false" aria-label="PDP Junior robot yordamchi" class="pdp-robot-fab" id="fab" onclick="toggleChat()" type="button">
+<span class="robot-antenna"><i></i></span><span class="robot-logo-head"><span class="robot-head-ring"></span><img decoding="async" alt="PDP Junior logo belgisi" src="static/img/pdp-junior-icon.png"/></span><span class="robot-body"><span class="robot-arm left"></span><span class="robot-arm right"></span><span class="robot-core"></span><span class="robot-leg left"></span><span class="robot-leg right"></span></span><span class="robot-shadow"></span>
+</button>
+<div aria-hidden="true" aria-live="polite" id="chatwin">
+<div class="chdr"><div class="chdri"><div class="chav robot-chat-avatar"><img decoding="async" alt="" src="static/img/pdp-junior-icon.png"/></div><div><div class="cname">PDP Junior yordamchi</div><div class="cst"><span class="stdot"></span>Online</div></div></div><button aria-label="AI oynasini yopish" class="cx" onclick="toggleChat()" type="button">✕</button></div>
+<div class="cmsgs" id="chat-msgs"><div class="cmsg bot"><div class="mav robot-msg-avatar"><img decoding="async" alt="" src="static/img/pdp-junior-icon.png"/></div><div class="mbub">Assalomu alaykum! 👋 Oy qahramonlari yoki kurslarimiz haqida savol bering.</div></div></div>
+<div class="qrps" id="qrps"><button class="qr" onclick="sendQuick(this.textContent)" type="button">🏆 Qahramonlar</button><button class="qr" onclick="sendQuick(this.textContent)" type="button">📚 Kurslar</button><button class="qr" onclick="sendQuick(this.textContent)" type="button">📍 Filiallar</button></div>
+<div class="cinp"><input aria-label="Yordamchiga xabar yozish" id="chat-input" onkeydown="if(event.key==='Enter')sendChat()" placeholder="Xabar yozing... 💬" type="text"/><button aria-label="Xabar yuborish" class="csend" onclick="sendChat()" type="button">➤</button></div>
+</div>
+<script src="static/js/config.js?v=10.2"></script>
+<script src="static/js/api-client.js?v=10"></script>
+<script src="static/js/main.js?v=10.2"></script>
+<script src="static/js/heroes-portal.js?v=10"></script>
+<script src="static/js/site.js?v=10"></script>
+<script src="static/js/portal-settings.js?v=10"></script>
+<script src="static/js/global-controls.js?v=10"></script>
+</body>
+</html>

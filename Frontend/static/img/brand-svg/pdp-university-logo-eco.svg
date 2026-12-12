@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5.58 12.33 603.57 205.10" role="img" aria-labelledby="title desc">
+  <title id="title">PDP University</title><desc id="desc">PDP University vector logo</desc>
+  <g transform="translate(10 10)">
+    <circle cx="105" cy="105" r="95" fill="#159f9c"/>
+    <path d="M105 10a95 95 0 0 1 95 95H105z" fill="#28aaa5"/>
+    <path d="M10 105h190a95 95 0 0 1-190 0z" fill="#008c86"/>
+    <circle cx="105" cy="105" r="49" fill="#fff"/>
+    <path d="M56 105h98a49 49 0 0 1-98 0z" fill="#ffd324"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700">
+    <text x="235" y="95" font-size="78" fill="#202124" letter-spacing="2">PDP</text>
+    <text x="235" y="184" font-size="78" fill="#079a95" letter-spacing="-2">University</text>
+  </g>
+</svg>

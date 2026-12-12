@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html lang="uz">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Galereya — PDP JUNIOR</title>
+
+<link href="static/css/main.css?v=10" rel="stylesheet"/>
+<meta content="PDP Junior darslari, loyihalari va o‘quvchilar hayotidan lavhalar." name="description"/><meta content="#002930" name="theme-color"/><link href="static/img/pdp-junior-icon.png" rel="icon" type="image/png"/><link href="static/css/refinements.css?v=10" rel="stylesheet"/><link href="static/css/global-controls.css?v=10" rel="stylesheet"/><link href="static/css/mobile-fixes.css?v=10" rel="stylesheet"/><link href="static/css/gallery-news.css?v=10" rel="stylesheet"/><link rel="stylesheet" href="static/css/orbit.css?v=10">
+ <script src="static/js/orbit.js?v=10" defer></script>
+ <link rel="stylesheet" href="static/css/upgrade.css?v=10"><link rel="stylesheet" href="static/css/polish-10.css?v=10.3">
+<script src="static/js/polish-10.js?v=10" defer></script>
+</head>
+<body id="junior" data-page="gallery">
+<script src="static/js/launch.js?v=10"></script><a class="skip-link" href="#main-content">Asosiy tarkibga o‘tish</a>
+<div class="toast" id="toast"></div>
+<!-- MOBILE NAV -->
+<div aria-hidden="true" aria-label="Mobil menyu" class="mnav" id="mnav" role="navigation"><button aria-label="Menyuni yopish" class="mnav-close" onclick="closemob()" type="button">×</button>
+<a href="index.html" onclick="closemob()">🏠 Bosh sahifa</a>
+<a href="about.html" onclick="closemob()">ℹ️ Biz haqimizda</a>
+<a href="heroes.html" onclick="closemob()">🏆 Oy qahramonlari</a>
+<a aria-current="page" href="gallery.html" onclick="closemob()">🖼️ Galereya</a>
+<a href="contact.html" onclick="closemob()">📞 Aloqa</a>
+<button class="btn btn-f" onclick="openAriza();closemob()" style="margin-top:10px" type="button">📝 Ariza qoldirish</button>
+</div>
+<!-- NAV -->
+<nav>
+<a class="logo" href="index.html">
+<img decoding="async" alt="PDP Junior logotipi" class="logo-img" src="static/img/pdp-junior-logo.png"/>
+<div class="logo-text">
+<strong>PDP Junior</strong>
+<span>Academy</span>
+</div>
+</a>
+<div class="nav-links">
+<a href="index.html">Bosh sahifa</a>
+<a href="about.html">Biz haqimizda</a>
+<a href="heroes.html">Oy qahramonlari</a>
+<a aria-current="page" class="active" href="gallery.html">Galereya</a>
+<a href="contact.html">Aloqa</a>
+</div>
+<div class="nav-acts">
+<a class="btn btn-o" href="login.html" style="text-decoration:none">Kirish</a>
+<button aria-controls="mnav" aria-expanded="false" aria-label="Menyuni ochish" class="burger" onclick="togglemob()" type="button"><span></span><span></span><span></span></button>
+</div>
+</nav><main class="public-main" id="main-content">
+<section class="gallery-news-section" data-no-translate id="gallery">
+<div class="gallery-news-shell">
+<div class="shdr c aos gallery-news-head">
+<h1 class="stitle" id="gallery-news-title">Yangiliklar va <span>voqealar</span></h1>
+<p class="ssub" id="gallery-news-subtitle">PDP Junior hayotidagi tadbirlar, oy qahramonlari, yutuqlar va eng so‘nggi yangiliklar.</p>
+</div>
+<div class="showcase-carousel gallery-news-carousel aos" id="galleryNewsCarousel">
+<div class="showcase-viewport gallery-news-viewport">
+<div aria-live="polite" aria-label="Galereya yangiliklari" class="gallery-news-grid showcase-track" id="gallery-news-grid" tabindex="0"></div>
+<div aria-hidden="true" class="showcase-fade showcase-fade-left"></div>
+<div aria-hidden="true" class="showcase-fade showcase-fade-right"></div>
+<button aria-label="Oldingi yangilik" class="showcase-arrow showcase-arrow-prev" id="galleryNewsPrev" onclick="moveGalleryNews(-1)" type="button"><span aria-hidden="true">‹</span></button>
+<button aria-label="Keyingi yangilik" class="showcase-arrow showcase-arrow-next" id="galleryNewsNext" onclick="moveGalleryNews(1)" type="button"><span aria-hidden="true">›</span></button>
+</div>
+<div class="gallery-news-pagination-scroll" id="gallery-news-pagination-scroll">
+<div class="gallery-news-dots" id="gallery-news-dots" aria-label="Galereya navigatsiyasi"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+</main><footer id="site-footer">
+<div class="fgrid">
+<div class="fbrand"><a aria-label="PDP Junior bosh sahifasi" class="footer-logo footer-brand-lockup" href="index.html"><img decoding="async" alt="PDP Junior" class="footer-wordmark" src="static/img/pdp-junior-logo-on-dark.png"/></a><p>Bolalar uchun IT va robototexnika bo‘yicha zamonaviy akademiya. 5,000+ o'quvchi, 50+ mentor, bir nechta filial.</p><div class="fsocials"><a aria-label="Telefon qilish" class="sbtn social-link" href="tel:+998787777477">☎️</a><a aria-label="Telegram" class="sbtn social-link" href="https://t.me/pdp_junior" rel="noopener noreferrer" target="_blank">✈️</a></div></div>
+<div class="fcol"><h4>Kurslar</h4><ul>
+<li><a href="index.html#courses">Scratch</a></li><li><a href="index.html#courses">Python</a></li>
+<li><a href="index.html#courses">Frontend</a></li><li><a href="index.html#courses">Robototexnika</a></li>
+</ul></div>
+<div class="fcol"><h4>Kompaniya</h4><ul>
+<li><a href="about.html">Biz haqimizda</a></li><li><a href="heroes.html">Oy qahramonlari</a></li><li><a href="index.html#teachers">Mentorlar</a></li>
+<li><a href="index.html#portfolio">Portfolio</a></li>
+<li><a aria-current="page" href="gallery.html">Galereya</a></li><li><a href="index.html#branches">Filiallar</a></li>
+<li><a href="contact.html">Bog'lanish</a></li>
+</ul></div>
+<div class="fcol"><h4>Aloqa</h4><ul>
+<li><a href="tel:+998787777477">+998 78 777-74-77</a></li>
+<li><a href="https://t.me/pdp_junior" rel="noopener noreferrer" target="_blank">Telegram: @pdp_junior</a></li>
+<li><span style="color:rgba(255,255,255,.76);font-weight:700">Ish vaqti: 09:00–18:00</span></li>
+</ul></div>
+</div>
+<div class="fbot"><p>© <span data-current-year="">2026</span> PDP JUNIOR. Barcha huquqlar himoyalangan. 💛</p><p>Privacy Policy · Foydalanish shartlari</p></div>
+</footer>
+
+<div aria-hidden="true" aria-labelledby="gallery-news-modal-title" aria-modal="true" class="gallery-news-modal-backdrop" data-no-translate id="gallery-news-modal" role="dialog">
+<div class="gallery-news-modal">
+<button class="gallery-news-modal-close" type="button" aria-label="Yangilik oynasini yopish">×</button>
+<div class="gallery-news-modal-media"></div>
+<div class="gallery-news-modal-content"></div>
+</div>
+</div>
+<!-- AI FAB -->
+<button aria-controls="chatwin" aria-expanded="false" aria-label="PDP Junior robot yordamchi" class="pdp-robot-fab" id="fab" onclick="toggleChat()" type="button">
+<span class="robot-antenna"><i></i></span>
+<span class="robot-logo-head">
+<span class="robot-head-ring"></span>
+<img decoding="async" alt="PDP Junior logo belgisi" src="static/img/pdp-junior-icon.png"/>
+</span>
+<span class="robot-body">
+<span class="robot-arm left"></span>
+<span class="robot-arm right"></span>
+<span class="robot-core"></span>
+<span class="robot-leg left"></span>
+<span class="robot-leg right"></span>
+</span>
+<span class="robot-shadow"></span>
+</button>
+<div aria-hidden="true" aria-live="polite" id="chatwin">
+<div class="chdr"><div class="chdri"><div class="chav robot-chat-avatar"><img decoding="async" alt="" src="static/img/pdp-junior-icon.png"/></div><div><div class="cname">PDP Junior yordamchi</div><div class="cst"><span class="stdot"></span>Online</div></div></div><button aria-label="AI oynasini yopish" class="cx" onclick="toggleChat()" type="button">✕</button></div>
+<div class="cmsgs" id="chat-msgs"><div class="cmsg bot"><div class="mav robot-msg-avatar"><img decoding="async" alt="" src="static/img/pdp-junior-icon.png"/></div><div class="mbub">Assalomu alaykum! 👋 Kurslar, narxlar yoki manzil haqida savollaringizga javob beraman!</div></div></div>
+<div class="qrps" id="qrps">
+<button class="qr" onclick="sendQuick(this.textContent)" type="button">📚 Kurslar</button>
+<button class="qr" onclick="sendQuick(this.textContent)" type="button">💰 Narxlar</button>
+<button class="qr" onclick="sendQuick(this.textContent)" type="button">📍 Manzil</button>
+<button class="qr" onclick="sendQuick(this.textContent)" type="button">✍️ Yozilish</button>
+</div>
+<div class="cinp"><input aria-label="Yordamchiga xabar yozish" id="chat-input" onkeydown="if(event.key==='Enter')sendChat()" placeholder="Xabar yozing... 💬" type="text"/><button aria-label="Xabar yuborish" class="csend" onclick="sendChat()" type="button">➤</button></div>
+</div>
+<div aria-hidden="true" aria-modal="true" class="gallery-news-lightbox" data-no-translate id="gallery-news-lightbox" role="dialog">
+<div class="gallery-news-lightbox-inner">
+<button aria-label="Media oynasini yopish" class="gallery-news-lightbox-close" type="button">×</button>
+<div class="gallery-news-lightbox-stage"></div>
+<div class="gallery-news-lightbox-nav"><button aria-label="Oldingi media" data-lightbox-prev type="button">‹</button><button aria-label="Keyingi media" data-lightbox-next type="button">›</button></div>
+<div class="gallery-news-lightbox-caption"><span id="gallery-news-lightbox-title">Yangilik media</span><span id="gallery-news-lightbox-count">1 / 1</span></div>
+</div>
+</div>
+<!-- ARIZA MODAL -->
+<div aria-modal="true" class="mov" id="ariza-modal" role="dialog" style="display:none">
+<div class="modal" style="max-width:460px">
+<button aria-label="Oynani yopish" class="mx" onclick="closeAriza()" type="button">✕</button>
+<div id="ariza-content">
+<!-- Ariza shakli -->
+<div id="ariza-form-block">
+<div style="font-size:2.5rem;text-align:center;margin-bottom:8px">📝</div>
+<h2 style="font-family:var(--fh);font-size:1.5rem;margin-bottom:5px;text-align:center">Ariza qoldirish</h2>
+<p style="color:var(--txd);font-size:.875rem;font-weight:600;margin-bottom:22px;text-align:center">Ma'lumotlaringizni qoldiring — biz siz bilan bog'lanamiz!</p>
+<div class="fg"><label for="ariza-ism" style="display:block;font-size:.85rem;font-weight:800;margin-bottom:7px;color:var(--txd)">Ismingiz *</label>
+<input autocomplete="name" class="form-inp" id="ariza-ism" oninput="clearArizaErr()" placeholder="Ism va familiya" type="text"/></div>
+<div class="fg"><label for="ariza-tel" style="display:block;font-size:.85rem;font-weight:800;margin-bottom:7px;color:var(--txd)">Telefon *</label>
+<input autocomplete="tel" class="form-inp" id="ariza-tel" inputmode="tel" oninput="clearArizaErr()" placeholder="+998 90 123 45 67" type="tel"/></div>
+<div class="fg"><label for="ariza-kurs" style="display:block;font-size:.85rem;font-weight:800;margin-bottom:7px;color:var(--txd)">Qiziqadigan kurs</label>
+<select class="form-inp" id="ariza-kurs">
+<option value="">— Kursni tanlang —</option>
+<option>Scratch</option><option>Python</option>
+<option>Frontend</option><option>Robototexnika</option>
+</select>
+</div>
+<div id="ariza-err" style="display:none;color:#be123c;font-size:.82rem;font-weight:700;margin-bottom:10px;background:var(--pkl);padding:8px 12px;border-radius:8px">⚠️ Xatolik</div>
+<button class="btn btn-f" id="ariza-btn" onclick="submitAriza()" style="width:100%;padding:14px;font-size:1rem;border-radius:50px" type="button">📨 Ariza yuborish</button>
+<p style="text-align:center;margin-top:14px;font-size:.8rem;color:var(--txm);font-weight:600">Biz 09:00 dan 18:00 gacha bog'lanamiz 📞</p>
+</div>
+</div>
+</div>
+</div>
+<!-- RAHMAT MODAL -->
+<div aria-modal="true" class="mov" id="rahmat-modal" role="dialog" style="display:none">
+<div class="modal" style="max-width:440px;text-align:center">
+<button aria-label="Oynani yopish" class="mx" onclick="closeRahmat()" type="button">✕</button>
+<div style="font-size:3.5rem;margin-bottom:10px">🎉</div>
+<div style="display:flex;justify-content:center;gap:6px;font-size:1.5rem;margin-bottom:16px">⭐⭐⭐</div>
+<h2 style="font-family:var(--fh);font-size:1.6rem;margin-bottom:10px;color:var(--tx)">Rahmat, <span id="rahmat-ism" style="color:var(--yd)">do'stim</span>!</h2>
+<p style="color:var(--txd);font-size:.95rem;font-weight:600;line-height:1.7;margin-bottom:20px">Arizangiz muvaffaqiyatli qabul qilindi! 🎓<br/>Tez orada siz bilan bog'lanamiz.</p>
+<!-- Kutish kartochkasi -->
+<div style="background:linear-gradient(135deg,var(--y),var(--or));border-radius:20px;padding:22px 20px;margin-bottom:20px;box-shadow:0 8px 28px rgba(251,191,36,.4)">
+<div style="font-size:1.4rem;margin-bottom:8px">📅</div>
+<div style="font-family:var(--fh);font-size:1.2rem;color:#fff;margin-bottom:8px">Sizni kutamiz!</div>
+<div style="color:rgba(255,255,255,.95);font-size:.95rem;font-weight:700;line-height:1.7">
+        ⏰ Ertaga <strong>soat 09:00</strong> dan<br/>
+<strong>kechki 18:00</strong> gacha<br/>
+        farzandingiz bilan keling! 👨‍👩‍👧
+      </div>
+<div style="background:rgba(255,255,255,.2);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:.84rem;color:#fff;font-weight:700">
+        📍 Eng yaqin filialni tanlang
+      </div>
+</div>
+<div style="display:flex;gap:8px;justify-content:center;margin-bottom:16px;flex-wrap:wrap">
+<div style="background:var(--grl);border:2px solid var(--gr);border-radius:50px;padding:6px 14px;font-size:.76rem;font-weight:800;color:#065f46">✅ Bepul konsultatsiya</div>
+<div style="background:var(--bll);border:2px solid var(--bl);border-radius:50px;padding:6px 14px;font-size:.76rem;font-weight:800;color:#0369a1">📚 Sinov darsi</div>
+<div style="background:var(--pul);border:2px solid var(--pu);border-radius:50px;padding:6px 14px;font-size:.76rem;font-weight:800;color:#7c3aed">🎁 Sovg'a</div>
+</div>
+<p style="font-size:.88rem;font-weight:700;color:var(--txd)">Kuniz xayrli o'tsin! ☀️</p>
+<button class="btn btn-f" onclick="closeRahmat()" style="margin-top:16px;width:100%;padding:13px;font-size:.95rem;border-radius:50px" type="button">🏠 Bosh sahifaga qaytish</button>
+<p id="rahmat-cd" style="font-size:.76rem;color:var(--txm);margin-top:10px;font-weight:600">Bu oyna <span id="cd-sec" style="color:var(--yd);font-weight:800">10</span> soniyadan keyin yopiladi</p>
+</div>
+</div>
+<!-- TEACHER MODAL -->
+<div aria-modal="true" class="mov" id="tmod" role="dialog"><div class="modal tmod"><button aria-label="Oynani yopish" class="mx" onclick="document.getElementById('tmod').classList.remove('open')" type="button">✕</button><div id="tmod-content"></div></div></div>
+<div aria-modal="true" class="mov" id="cmod" role="dialog"><div class="modal" style="max-width:520px"><button aria-label="Oynani yopish" class="mx" onclick="document.getElementById('cmod').classList.remove('open')" type="button">✕</button><div id="cmod-content"></div></div></div>
+<script src="static/js/config.js?v=10.2"></script>
+<script src="static/js/api-client.js?v=10"></script>
+<script src="static/js/main.js?v=10.2"></script>
+<script src="static/js/site.js?v=10"></script><script src="static/js/portal-settings.js?v=10"></script><script src="static/js/global-controls.js?v=10"></script><script src="static/js/gallery-page.js?v=10"></script></body>
+</html>

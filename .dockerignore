@@ -1,0 +1,11 @@
+**/.git
+**/.idea
+**/.venv
+**/venv
+**/__pycache__
+**/.env
+**/.env.prod
+**/db.sqlite3
+**/media/users
+**/staticfiles
+PDPJuniorBackend/static

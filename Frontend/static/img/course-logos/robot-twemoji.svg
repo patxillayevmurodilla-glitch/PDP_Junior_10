@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="Robot face icon">
+  <defs>
+    <linearGradient id="face" x1="16" y1="14" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d9b8ff"/>
+      <stop offset="1" stop-color="#b894f2"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="21" y1="26" x2="51" y2="43" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#26334a"/>
+      <stop offset="1" stop-color="#131b2d"/>
+    </linearGradient>
+    <linearGradient id="eye" x1="24" y1="30" x2="31" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38e7ff"/>
+      <stop offset="1" stop-color="#00a5e8"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#4b5877" flood-opacity=".22"/>
+    </filter>
+  </defs>
+  <path fill="#2c3e57" d="M34 10h4v8h-4z"/>
+  <circle cx="36" cy="9" r="5" fill="#ff6b93"/>
+  <circle cx="36" cy="9" r="2.1" fill="#ff9db8"/>
+  <rect x="12" y="22" width="6" height="18" rx="3" fill="#ff6b93"/>
+  <rect x="54" y="22" width="6" height="18" rx="3" fill="#ff6b93"/>
+  <rect x="16" y="16" width="40" height="42" rx="9" fill="url(#face)" filter="url(#softShadow)"/>
+  <path fill="#c7a4fb" d="M21 18h30c3 0 5 2 5 5v4H16v-4c0-3 2-5 5-5z" opacity=".55"/>
+  <rect x="21" y="27" width="30" height="16" rx="8" fill="url(#panel)"/>
+  <circle cx="28" cy="35" r="4.1" fill="url(#eye)"/>
+  <circle cx="44" cy="35" r="4.1" fill="url(#eye)"/>
+  <path d="M27 50h18" stroke="#7556b8" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M23 57h26" stroke="#b08cf1" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+  <circle cx="24" cy="21" r="2" fill="#e8d6ff" opacity=".75"/>
+  <circle cx="48" cy="21" r="2" fill="#e8d6ff" opacity=".75"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="7.20 13.47 576.00 203.16" role="img" aria-labelledby="title desc">
+  <title id="title">PDP Academy</title><desc id="desc">PDP Academy vector logo</desc>
+  <g transform="translate(10 10)">
+    <circle cx="105" cy="105" r="94" fill="#00bf36"/>
+    <circle cx="105" cy="105" r="55" fill="#fff"/>
+    <circle cx="143" cy="67" r="30" fill="#ffd11a"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700">
+    <text x="235" y="95" font-size="78" fill="#171717" letter-spacing="2">PDP</text>
+    <text x="235" y="184" font-size="78" fill="#171717" letter-spacing="-2">Academy</text>
+  </g>
+</svg>

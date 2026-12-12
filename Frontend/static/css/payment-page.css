@@ -1,0 +1,949 @@
+﻿.payment-page .sp-content{
+  padding-bottom:28px;
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+}
+.payment-wrap{
+  display:grid;
+  grid-template-columns:minmax(0,1.45fr) minmax(280px,.85fr);
+  /* O‘ng ustundagi uzun hisob-fakturalar ro‘yxati chap ustun qatorlarini
+     cho‘zib yubormasin: ortiqcha balandlik faqat oxirgi (1fr) qatorga tushadi. */
+  grid-template-rows:auto auto auto 1fr;
+  grid-template-areas:
+    "hero invoices"
+    "methods invoices"
+    "panel invoices"
+    "history invoices";
+  gap:18px;
+  align-items:start;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+.pay-hero{grid-area:hero}
+.pay-invoices{grid-area:invoices}
+.pay-methods{grid-area:methods}
+.pay-providers-card,
+.payment-wrap > [data-pay-panel]{grid-area:panel}
+.pay-history{grid-area:history}
+.pay-history-toggle{
+  appearance:none;
+  border:0;
+  background:transparent;
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:0;
+  margin:0 0 12px;
+  cursor:pointer;
+  text-align:left;
+  color:inherit;
+  font:inherit;
+}
+.pay-history-toggle:disabled{
+  cursor:default;
+}
+.pay-history-toggle .pay-label{
+  margin:0;
+  flex:1;
+}
+.pay-history-toggle-meta{
+  font-size:.72rem;
+  font-weight:800;
+  color:#007985;
+  white-space:nowrap;
+}
+.pay-history-chevron{
+  display:none;
+  width:28px;
+  height:28px;
+  border-radius:999px;
+  place-items:center;
+  background:#eef8fa;
+  color:#007985;
+  font-size:.85rem;
+  line-height:1;
+  transition:transform .2s ease, background .2s ease;
+}
+.pay-history.is-collapsible .pay-history-chevron{display:grid}
+.pay-history.is-expanded .pay-history-chevron{transform:rotate(180deg)}
+.pay-history.is-collapsible .pay-history-toggle:hover .pay-history-chevron,
+.pay-history.is-collapsible .pay-history-toggle:focus-visible .pay-history-chevron{
+  background:#dff6f9;
+}
+.pay-history.is-collapsible .pay-history-toggle:focus-visible{
+  outline:none;
+}
+.pay-history.is-collapsible .pay-history-toggle:focus-visible .pay-label{
+  color:#007985;
+}
+.pay-invoice.is-history-extra[hidden]{display:none !important}
+.pay-card{
+  background:#fff;
+  border:1px solid rgba(0,41,48,.06);
+  border-radius:22px;
+  box-shadow:0 10px 30px rgba(0,41,48,.05);
+  padding:18px;
+  min-width:0;
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+}
+.pay-hero{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:18px 20px;
+  background:
+    radial-gradient(120% 140% at 100% 0%,rgba(0,212,221,.18),transparent 46%),
+    linear-gradient(135deg,#002930 0%,#014851 58%,#01727d 100%);
+  color:#fff;
+  overflow:hidden;
+  position:relative;
+}
+.pay-hero::after{
+  content:"";
+  position:absolute;
+  width:140px;
+  height:140px;
+  right:-28px;
+  bottom:-46px;
+  border-radius:50%;
+  background:rgba(255,255,255,.06);
+}
+.pay-user{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+  position:relative;
+  z-index:1;
+}
+.pay-user img{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid rgba(255,255,255,.7);
+  box-shadow:0 8px 20px rgba(0,0,0,.18);
+}
+.pay-user h3{
+  font-family:'Manrope','Inter',sans-serif;
+  font-size:1.02rem;
+  font-weight:800;
+  color:#fff;
+  letter-spacing:-.02em;
+}
+.pay-user p{
+  margin-top:3px;
+  color:rgba(255,255,255,.68);
+  font-size:.72rem;
+  font-weight:650;
+}
+.pay-bal-tag{
+  position:relative;
+  z-index:1;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.16);
+  color:#fff;
+  font-size:.74rem;
+  font-weight:800;
+  padding:8px 12px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.pay-bal-tag i{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#34d399;
+  box-shadow:0 0 0 4px rgba(52,211,153,.18);
+}
+.pay-label{
+  font-size:.68rem;
+  font-weight:800;
+  color:#5b7a81;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  margin-bottom:12px;
+}
+.payment-page .pay-method-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.payment-page .pm-opt{
+  appearance:none;
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:13px 14px;
+  border-radius:16px;
+  border:1.5px solid rgba(0,41,48,.08);
+  background:#f7fbfc;
+  color:#002930;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.payment-page .pm-opt:hover{
+  transform:translateY(-1px);
+  border-color:rgba(0,166,178,.28);
+  background:#fff;
+}
+.payment-page .pm-opt.active{
+  border-color:#00b7c4;
+  background:#fff;
+  box-shadow:0 10px 24px rgba(0,183,196,.14);
+}
+.payment-page .pm-opt:focus-visible{
+  outline:3px solid rgba(0,183,196,.28);
+  outline-offset:2px;
+}
+.payment-page .pm-ico{font-size:1.05rem;line-height:1}
+.payment-page .pm-opt .pm-lbl{
+  font-size:.84rem;
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+.payment-page .pm-radio{
+  width:16px;
+  height:16px;
+  margin-left:auto;
+  flex-shrink:0;
+  border-radius:50%;
+  border:2px solid #c5d4d7;
+  background:transparent;
+}
+.payment-page .pm-opt.active .pm-radio{
+  border-color:#00b7c4;
+  background:#00b7c4;
+  box-shadow:inset 0 0 0 3px #fff;
+}
+.payment-page [data-pay-panel][hidden]{display:none !important}
+[data-pay-panel="online"] .pay-label{
+  text-align:center;
+}
+.pay-providers{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  width:100%;
+}
+.pay-provider{
+  appearance:none;
+  font:inherit;
+  text-align:center;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  width:100%;
+  min-width:0;
+  min-height:64px;
+  height:100%;
+  padding:14px 10px;
+  border-radius:16px;
+  border:1.5px solid rgba(0,41,48,.08);
+  background:#f7fbfc;
+  color:#002930;
+  text-decoration:none;
+  box-sizing:border-box;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.pay-provider:hover{
+  transform:translateY(-1px);
+  border-color:rgba(0,166,178,.28);
+  background:#fff;
+}
+.pay-provider:focus-visible{
+  outline:3px solid rgba(0,183,196,.28);
+  outline-offset:2px;
+}
+.pay-provider-logo{
+  width:100%;
+  height:44px;
+  border-radius:8px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.pay-provider-logo.is-payme,
+.pay-provider-logo.is-click,
+.pay-provider-logo.is-paynet{
+  background:transparent;
+}
+.pay-provider-logo img{
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:132px;
+  max-height:32px;
+  object-fit:contain;
+}
+.pay-provider-logo.is-click img{
+  max-width:132px;
+  max-height:30px;
+}
+.pay-provider-logo .logo-dark{display:none}
+body.kt-theme-dark .pay-provider-logo .logo-light{display:none}
+body.kt-theme-dark .pay-provider-logo .logo-dark{display:block}
+/* Provider brand logos stay identical in dark mode (same assets + framing) */
+body.kt-theme-dark .pay-providers-card .pay-provider-logo .logo-light{display:block !important}
+body.kt-theme-dark .pay-providers-card .pay-provider-logo .logo-dark{display:none !important}
+.pay-provider .pm-lbl{
+  font-size:.88rem;
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+.pay-provider small{
+  font-size:.62rem;
+  font-weight:700;
+  color:#6b868c;
+}
+.pay-app-hint{
+  margin:10px 0 0;
+  font-size:.72rem;
+  font-weight:650;
+  color:#6b868c;
+  line-height:1.4;
+}
+.pay-inp-wrap{
+  position:relative;
+}
+.pay-inp-wrap input{
+  width:100%;
+  background:#f4f8f9;
+  border:1.5px solid rgba(0,41,48,.08);
+  border-radius:16px;
+  padding:15px 62px 15px 16px;
+  font-family:'Manrope','Inter',sans-serif;
+  font-size:1.05rem;
+  font-weight:800;
+  color:#002930;
+  outline:none;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.pay-inp-wrap input:focus{
+  border-color:#00b7c4;
+  background:#fff;
+  box-shadow:0 0 0 4px rgba(0,183,196,.12);
+}
+.pay-currency{
+  position:absolute;
+  right:14px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.06em;
+  color:#0f9f7a;
+  background:#e9f8f1;
+  padding:5px 8px;
+  border-radius:8px;
+}
+.pay-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:8px;
+}
+.pay-fee{
+  font-size:.72rem;
+  font-weight:700;
+  color:#6b868c;
+}
+.pay-secure{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:.68rem;
+  font-weight:700;
+  color:#0f766e;
+}
+.pay-submit{
+  width:100%;
+  margin-top:14px;
+  border:none;
+  border-radius:16px;
+  padding:14px 16px;
+  font-family:'Manrope','Inter',sans-serif;
+  font-size:.95rem;
+  font-weight:800;
+  color:#7A8D93;
+  background:#dce6e8;
+  cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease;
+}
+.pay-submit.ready{
+  color:#fff;
+  background:linear-gradient(135deg,#002930,#00a6b2 58%,#19cfdd);
+  box-shadow:0 12px 24px rgba(0,166,178,.24);
+}
+.pay-submit.ready:hover{
+  transform:translateY(-1px);
+}
+.pay-submit:disabled{
+  cursor:not-allowed;
+  opacity:.7;
+}
+.payment-status{
+  min-height:1.25em;
+  margin-top:10px;
+  color:#0f766e;
+  font-size:.76rem;
+  font-weight:800;
+  line-height:1.4;
+}
+.pay-invoice{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 13px;
+  border-radius:16px;
+  background:#f6fafb;
+  border:1px solid rgba(0,41,48,.05);
+}
+.pay-invoice + .pay-invoice{margin-top:8px}
+.pay-invoice b{
+  display:block;
+  font-size:.82rem;
+  font-weight:800;
+  color:#002930;
+}
+.pay-invoice span{
+  display:block;
+  margin-top:3px;
+  font-size:.68rem;
+  font-weight:650;
+  color:#7a9197;
+}
+.pay-invoice strong{
+  font-size:.8rem;
+  font-weight:800;
+  color:#007985;
+  white-space:nowrap;
+}
+.pay-invoice.is-overdue{
+  background:#fff6f6;
+  border-color:rgba(239,68,68,.12);
+}
+.pay-invoice.is-overdue b{color:#b42318}
+.pay-invoice.is-overdue span,
+.pay-invoice.is-overdue strong{color:#ef4444}
+.pay-invoice-card{
+  padding:14px;
+  border-radius:18px;
+  background:
+    linear-gradient(180deg,#f8fcfd 0%,#f3f9fa 100%);
+  border:1px solid rgba(0,41,48,.06);
+  box-shadow:0 8px 20px rgba(0,41,48,.04);
+  position:relative;
+}
+.pay-invoice-card + .pay-invoice-card{margin-top:10px}
+.pay-debt-summary{
+  margin-bottom:12px;
+  padding:14px 15px;
+  border-radius:18px;
+  background:
+    linear-gradient(135deg,#002930 0%,#014851 55%,#01727d 100%);
+  color:#fff;
+  box-shadow:0 10px 24px rgba(0,41,48,.16);
+}
+.pay-debt-summary-main{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+}
+.pay-debt-summary-main span{
+  font-size:.68rem;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.72);
+}
+.pay-debt-summary-main strong{
+  font-family:'Manrope','Inter',sans-serif;
+  font-size:1.05rem;
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:#fff;
+  white-space:nowrap;
+}
+.pay-debt-summary-meta{
+  margin-top:8px;
+  font-size:.72rem;
+  font-weight:650;
+  color:rgba(255,255,255,.7);
+}
+.pay-debt-summary.has-debt .pay-debt-summary-main strong{color:#ffd7d0}
+.pay-invoice-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+}
+.pay-invoice-title{min-width:0}
+.pay-invoice-copy{
+  appearance:none;
+  border:0;
+  background:transparent;
+  padding:0;
+  margin:0;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  cursor:pointer;
+  color:#002930;
+  text-align:left;
+  max-width:100%;
+}
+.pay-invoice-copy b{
+  font-family:'Manrope','Inter',sans-serif;
+  font-size:.92rem;
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:inherit;
+  white-space:nowrap;
+}
+.pay-invoice-copy svg{
+  flex-shrink:0;
+  opacity:.55;
+  transition:opacity .15s ease,transform .15s ease;
+}
+.pay-invoice-copy:hover svg,
+.pay-invoice-copy:focus-visible svg{
+  opacity:1;
+  transform:translateY(-1px);
+}
+.pay-invoice-copy:focus-visible{
+  outline:2px solid rgba(0,183,196,.35);
+  outline-offset:3px;
+  border-radius:6px;
+}
+.pay-invoice-period{
+  display:block;
+  margin-top:5px;
+  font-size:.78rem;
+  font-weight:800;
+  color:#002930;
+}
+.pay-invoice-hint{
+  display:block;
+  margin-top:3px;
+  font-size:.66rem;
+  font-weight:650;
+  color:#7a9197;
+}
+.pay-invoice-badge{
+  flex-shrink:0;
+  display:inline-flex;
+  align-items:center;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:.68rem;
+  font-weight:800;
+  line-height:1;
+  white-space:nowrap;
+  background:#e8f7f8;
+  color:#007985;
+  border:1px solid rgba(0,183,196,.18);
+}
+.pay-invoice-card.is-pending .pay-invoice-badge{
+  background:#fff7e8;
+  color:#b54708;
+  border-color:rgba(181,71,8,.16);
+}
+.pay-invoice-card.is-paid .pay-invoice-badge{
+  background:#e9f8f1;
+  color:#0f766e;
+  border-color:rgba(15,118,110,.16);
+}
+.pay-invoice-card.is-partial .pay-invoice-badge{
+  background:#eef4ff;
+  color:#3538cd;
+  border-color:rgba(53,56,205,.14);
+}
+.pay-invoice-card.is-overdue{
+  background:linear-gradient(180deg,#fff8f8 0%,#fff4f4 100%);
+  border-color:rgba(239,68,68,.12);
+}
+.pay-invoice-card.is-overdue .pay-invoice-badge{
+  background:#fff1f1;
+  color:#b42318;
+  border-color:rgba(180,35,24,.14);
+}
+.pay-invoice-rows{
+  display:grid;
+  gap:8px;
+}
+.pay-invoice-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 12px;
+  border-radius:12px;
+  background:rgba(255,255,255,.78);
+  border:1px solid rgba(0,41,48,.04);
+}
+.pay-invoice-row span{
+  font-size:.72rem;
+  font-weight:700;
+  color:#6b868c;
+}
+.pay-invoice-row strong{
+  font-size:.78rem;
+  font-weight:800;
+  color:#002930;
+  text-align:right;
+  white-space:nowrap;
+}
+.pay-invoice-row strong.is-debt{color:#b42318}
+.pay-invoice-card.is-paid .pay-invoice-row strong.is-debt{color:#0f766e}
+.pay-invoice-copy-hint{
+  position:absolute;
+  right:14px;
+  bottom:12px;
+  font-size:.62rem;
+  font-weight:800;
+  color:#0f766e;
+  background:#e9f8f1;
+  border:1px solid rgba(15,118,110,.14);
+  border-radius:999px;
+  padding:4px 8px;
+}
+.pay-empty{
+  margin:0;
+  color:#6b868c;
+  font-size:.78rem;
+  font-weight:650;
+}
+
+
+@media (max-width:1150px){
+  .payment-wrap{
+    grid-template-columns:1fr;
+    grid-template-rows:none;
+    grid-template-areas:
+      "hero"
+      "invoices"
+      "methods"
+      "panel"
+      "history";
+  }
+}
+
+/* ===== Mobile: full-width invoice ===== */
+@media (max-width:760px){
+  html body.payment-page .sp-content{
+    padding:8px 8px 28px !important;
+    padding-bottom:max(28px,env(safe-area-inset-bottom,0px)) !important;
+    width:100% !important;
+    max-width:100% !important;
+  }
+  html body.payment-page .payment-wrap{
+    display:flex !important;
+    flex-direction:column !important;
+    gap:10px !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+  }
+  html body.payment-page .pay-card,
+  html body.payment-page .pay-hero,
+  html body.payment-page .pay-invoices,
+  html body.payment-page .pay-methods,
+  html body.payment-page .pay-providers-card,
+  html body.payment-page .pay-history,
+  html body.payment-page [data-pay-panel],
+  html body.payment-page .pay-debt-summary,
+  html body.payment-page .pay-invoice-card,
+  html body.payment-page #invoices-list,
+  html body.payment-page #payment-history-list{
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    box-sizing:border-box !important;
+  }
+
+  html body.payment-page .pay-card{
+    border-radius:16px !important;
+    padding:12px !important;
+    box-shadow:0 4px 14px rgba(0,41,48,.04);
+  }
+
+  .pay-hero{
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:10px;
+    padding:12px !important;
+  }
+  .pay-user{flex:1 1 auto;min-width:0;gap:10px}
+  .pay-user img{width:40px;height:40px}
+  .pay-user h3{
+    font-size:.88rem;
+    line-height:1.2;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .pay-user p{
+    margin-top:2px;
+    font-size:.62rem;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .pay-bal-tag{
+    flex:0 0 auto;
+    width:auto !important;
+    max-width:48%;
+    justify-content:center;
+    white-space:normal;
+    text-align:center;
+    line-height:1.25;
+    padding:8px 10px;
+    font-size:.62rem;
+    border-radius:12px;
+  }
+
+  html body.payment-page .pay-invoices{
+    background:#fff !important;
+    border:1px solid rgba(0,41,48,.06) !important;
+    box-shadow:0 4px 14px rgba(0,41,48,.04) !important;
+    padding:14px !important;
+  }
+  .pay-invoices > .pay-label{margin:0 0 12px}
+  #invoices-list{display:flex;flex-direction:column;gap:10px}
+  .pay-debt-summary{margin:0;padding:14px 15px;border-radius:16px}
+  .pay-debt-summary-main{
+    flex-direction:row;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .pay-debt-summary-main strong{
+    font-size:clamp(1rem,5vw,1.15rem);
+    white-space:nowrap;
+  }
+
+  .pay-invoice-card{
+    margin:0 !important;
+    padding:14px;
+    border-radius:16px;
+    width:100% !important;
+  }
+  .pay-invoice-head{width:100%}
+  .pay-invoice-copy b{white-space:nowrap}
+  .pay-invoice-copy-hint{position:static;display:inline-flex;margin-top:8px}
+  .pay-invoice-card .pay-invoice-copy-hint[hidden]{display:none !important}
+
+  html body.payment-page .pay-method-grid{
+    grid-template-columns:1fr 1fr !important;
+    gap:8px !important;
+    width:100% !important;
+  }
+  .payment-page .pm-opt{
+    width:100%;
+    min-height:52px;
+    padding:10px;
+    gap:8px;
+    border-radius:14px;
+    box-sizing:border-box;
+  }
+  .payment-page .pm-opt .pm-lbl{font-size:.72rem;line-height:1.2}
+
+  html body.payment-page .pay-providers{
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:8px !important;
+    width:100% !important;
+  }
+  html body.payment-page .pay-provider{
+    width:100% !important;
+    min-height:64px !important;
+    height:100% !important;
+    padding:12px 6px !important;
+    box-sizing:border-box !important;
+  }
+  .pay-provider-logo{width:100%;height:36px}
+  .pay-provider-logo img{max-width:100%;max-height:28px}
+
+  .pay-inp-wrap input{font-size:16px !important;min-height:48px}
+  .pay-submit{min-height:48px;width:100%}
+  .pay-invoice{width:100%;align-items:flex-start;gap:8px;padding:12px}
+  .pay-invoice > div{min-width:0;flex:1}
+  .pay-invoice b{font-size:.78rem;overflow-wrap:anywhere}
+  .pay-invoice strong{white-space:normal;text-align:right;font-size:.74rem}
+}
+
+@media (max-width:430px){
+  html body.payment-page .sp-content{padding:6px 6px 24px !important}
+  .pay-hero{gap:8px;padding:10px !important}
+  .pay-user img{width:36px;height:36px}
+  .pay-user h3{font-size:.82rem}
+  .pay-bal-tag{max-width:46%;padding:7px 8px;font-size:.58rem}
+  .payment-page .pm-opt .pm-lbl{font-size:.68rem}
+  html body.payment-page .pay-provider{min-height:58px !important;padding:10px 4px !important}
+}
+
+/* Mobil: "Jami to‘langan" belgisi matn ustiga chiqmasin — alohida qatorga tushadi */
+@media (max-width:560px){
+  .pay-hero{flex-wrap:wrap}
+  .pay-user{flex:1 1 100%;min-width:0}
+  .pay-user p{white-space:normal}
+  .pay-bal-tag{flex:1 1 100%;max-width:100%;width:100% !important;justify-content:center}
+}
+@media (max-width:360px){
+  .pay-hero{flex-wrap:wrap}
+  .pay-bal-tag{max-width:100%;width:100% !important}
+  html body.payment-page .pay-providers{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  html body.payment-page .pay-provider:last-child{grid-column:1 / -1}
+}
+body.kt-theme-dark .pay-card{
+  background:#0c2d35 !important;
+  border-color:rgba(255,255,255,.08) !important;
+  color:#e9fbfd !important;
+}
+body.kt-theme-dark .pay-label{color:#9cc3ca !important}
+body.kt-theme-dark .pay-history-toggle-meta{color:#7cf3ff !important}
+body.kt-theme-dark .pay-history-chevron{
+  background:#103b45 !important;
+  color:#7cf3ff !important;
+}
+body.kt-theme-dark .pay-history.is-collapsible .pay-history-toggle:hover .pay-history-chevron,
+body.kt-theme-dark .pay-history.is-collapsible .pay-history-toggle:focus-visible .pay-history-chevron{
+  background:#15515e !important;
+}
+body.kt-theme-dark .pm-opt{
+  background:#083038 !important;
+  border-color:rgba(255,255,255,.08) !important;
+  color:#e9fbfd !important;
+}
+body.kt-theme-dark .pm-opt.active{
+  background:#0e3d46 !important;
+  border-color:rgba(25,207,221,.42) !important;
+}
+body.kt-theme-dark .pay-provider{
+  background:#f7fbfc !important;
+  border-color:rgba(0,41,48,.08) !important;
+  color:#002930 !important;
+}
+body.kt-theme-dark .pay-provider:hover{
+  background:#fff !important;
+  border-color:rgba(0,166,178,.28) !important;
+}
+body.kt-theme-dark .pay-provider.active{
+  background:#fff !important;
+  border-color:rgba(0,166,178,.42) !important;
+}
+body.kt-theme-dark .pay-provider small,
+body.kt-theme-dark .pay-app-hint{color:#9cc3ca !important}
+body.kt-theme-dark .pay-provider-logo.is-payme,
+body.kt-theme-dark .pay-provider-logo.is-click,
+body.kt-theme-dark .pay-provider-logo.is-paynet{
+  background:transparent !important;
+  padding:0;
+  height:44px;
+}
+body.kt-theme-dark .pay-inp-wrap input{
+  background:#083038 !important;
+  border-color:rgba(255,255,255,.1) !important;
+  color:#e9fbfd !important;
+}
+body.kt-theme-dark .pay-inp-wrap input:focus{
+  background:#0c3942 !important;
+  border-color:#19cfdd !important;
+}
+body.kt-theme-dark .pay-fee,
+body.kt-theme-dark .pay-empty{color:#9cc3ca !important}
+body.kt-theme-dark .pay-invoice{
+  background:#083038 !important;
+  border-color:rgba(255,255,255,.07) !important;
+}
+body.kt-theme-dark .pay-invoice b{color:#e9fbfd !important}
+body.kt-theme-dark .pay-invoice span{color:#9cc3ca !important}
+body.kt-theme-dark .pay-invoice-card{
+  background:linear-gradient(180deg,#0e3a43 0%,#0a3038 100%) !important;
+  border-color:rgba(255,255,255,.08) !important;
+  box-shadow:none !important;
+}
+body.kt-theme-dark .pay-invoice-copy,
+body.kt-theme-dark .pay-invoice-period,
+body.kt-theme-dark .pay-invoice-row strong{color:#e9fbfd !important}
+body.kt-theme-dark .pay-invoice-hint,
+body.kt-theme-dark .pay-invoice-row span{color:#9cc3ca !important}
+body.kt-theme-dark .pay-invoice-row{
+  background:rgba(8,48,56,.72) !important;
+  border-color:rgba(255,255,255,.06) !important;
+}
+body.kt-theme-dark .pay-invoice-badge{
+  background:rgba(25,207,221,.12) !important;
+  color:#7deef7 !important;
+  border-color:rgba(25,207,221,.22) !important;
+}
+body.kt-theme-dark .pay-invoice-card.is-pending .pay-invoice-badge{
+  background:rgba(245,158,11,.14) !important;
+  color:#fbbf24 !important;
+  border-color:rgba(245,158,11,.22) !important;
+}
+body.kt-theme-dark .pay-invoice-card.is-paid .pay-invoice-badge{
+  background:rgba(52,211,153,.14) !important;
+  color:#6ee7b7 !important;
+  border-color:rgba(52,211,153,.22) !important;
+}
+body.kt-theme-dark .pay-invoice-card.is-partial .pay-invoice-badge{
+  background:rgba(129,140,248,.14) !important;
+  color:#a5b4fc !important;
+  border-color:rgba(129,140,248,.22) !important;
+}
+body.kt-theme-dark .pay-invoice-card.is-overdue{
+  background:linear-gradient(180deg,#3a1d22 0%,#2f171b 100%) !important;
+  border-color:rgba(239,68,68,.22) !important;
+}
+body.kt-theme-dark .pay-invoice-card.is-overdue .pay-invoice-badge{
+  background:rgba(239,68,68,.14) !important;
+  color:#fca5a5 !important;
+  border-color:rgba(239,68,68,.22) !important;
+}
+body.kt-theme-dark .pay-invoice-row strong.is-debt{color:#fca5a5 !important}
+body.kt-theme-dark .pay-invoice-copy-hint{
+  background:rgba(52,211,153,.14) !important;
+  color:#6ee7b7 !important;
+  border-color:rgba(52,211,153,.22) !important;
+}
+body.kt-theme-dark .pay-submit{background:#163940 !important;color:#8aaeb4 !important}
+body.kt-theme-dark .pay-submit.ready{color:#002930 !important;background:linear-gradient(135deg,#00e0ef,#00a6b2) !important}
+
+@media (max-width:760px){
+  body.kt-theme-dark.payment-page .pay-invoices,
+  body.kt-theme-dark.payment-page .pay-history{
+    background:#0c2d35 !important;
+    border-color:rgba(255,255,255,.08) !important;
+  }
+  body.kt-theme-dark .pay-invoice-card{
+    background:#0c2d35 !important;
+  }
+}
+
+/* To‘liq to‘langan qatorlar */
+.pay-invoice-row strong.is-clear{color:#0f766e}
+body.kt-theme-dark .pay-invoice-row strong.is-clear{color:#6ee7b7 !important}

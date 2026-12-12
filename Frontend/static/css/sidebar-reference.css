@@ -1,0 +1,171 @@
+:root{
+  --sb-w:304px;
+  --sidebar-bg:#003d45;
+  --sidebar-item-active:#075863;
+  --sidebar-border-active:#00818f;
+  --sidebar-text:#a9bcc0;
+  --sidebar-text-active:#ffffff;
+  --sidebar-icon-active:#12d4e2;
+}
+
+.sp-sidebar{
+  width:var(--sb-w) !important;
+  background:var(--sidebar-bg) !important;
+  border-right:0 !important;
+  box-shadow:none !important;
+}
+
+.sp-main{
+  margin-left:var(--sb-w) !important;
+}
+
+.sb-logo{
+  padding:22px 20px 14px !important;
+  border-bottom:0 !important;
+}
+
+.sb-brand-lockup{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  min-height:82px !important;
+}
+
+.sb-wordmark{
+  width:190px !important;
+  max-width:100% !important;
+  height:auto !important;
+  object-fit:contain !important;
+  filter:none !important;
+}
+
+.sb-nav{
+  flex:1 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  gap:8px !important;
+  padding:8px 12px 12px 15px !important;
+}
+
+.sb-nav a,
+.sb-logout :is(a,button){
+  position:relative !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:15px !important;
+  width:100% !important;
+  min-height:58px !important;
+  padding:0 20px !important;
+  margin:0 !important;
+  border:1px solid transparent !important;
+  border-radius:18px !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:var(--sidebar-text) !important;
+  font-family:'Inter','Segoe UI',Arial,sans-serif !important;
+  font-size:16px !important;
+  line-height:1 !important;
+  font-weight:700 !important;
+  letter-spacing:-.01em !important;
+  text-decoration:none !important;
+  transform:none !important;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease !important;
+}
+
+.sb-nav a::before,
+.sb-nav a::after,
+.sb-logout :is(a,button)::before,
+.sb-logout :is(a,button)::after{
+  display:none !important;
+  content:none !important;
+}
+
+.sb-nav a:hover,
+.sb-logout :is(a,button):hover{
+  background:rgba(255,255,255,.035) !important;
+  border-color:transparent !important;
+  color:#dce7e9 !important;
+  box-shadow:none !important;
+  transform:none !important;
+}
+
+.sb-nav a.active,
+.sb-nav a[aria-current="page"]{
+  background:var(--sidebar-item-active) !important;
+  border-color:var(--sidebar-border-active) !important;
+  color:var(--sidebar-text-active) !important;
+  box-shadow:none !important;
+}
+
+.sb-icon,
+.sb-logout .sb-icon{
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex:0 0 21px !important;
+  width:21px !important;
+  min-width:21px !important;
+  height:21px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  color:currentColor !important;
+  font-size:0 !important;
+  line-height:1 !important;
+  filter:none !important;
+}
+
+.sb-icon svg,
+.sb-logout .sb-icon svg{
+  display:block !important;
+  width:21px !important;
+  height:21px !important;
+  fill:none !important;
+  stroke:currentColor !important;
+  stroke-width:1.8 !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+}
+
+.sb-nav a.active .sb-icon,
+.sb-nav a[aria-current="page"] .sb-icon{
+  color:var(--sidebar-icon-active) !important;
+  filter:none !important;
+}
+
+.sb-nav a:hover .sb-icon,
+.sb-logout :is(a,button):hover .sb-icon{
+  color:currentColor !important;
+  background:transparent !important;
+}
+
+.sb-logout{
+  margin-top:auto !important;
+  padding:8px 12px 18px !important;
+  border-top:0 !important;
+}
+
+.sb-logout :is(a,button){
+  color:rgba(169,188,192,.70) !important;
+}
+
+@media(max-width:768px){
+  .sp-sidebar{
+    width:min(86vw,304px) !important;
+  }
+  .sp-main{
+    margin-left:0 !important;
+  }
+}
+.sb-logout button{
+  width:100%;
+  border:0;
+  font:inherit;
+  text-align:left;
+  background:transparent;
+}
+.sb-logout button:focus-visible{
+  outline:3px solid rgba(0,224,239,.55);
+  outline-offset:2px;
+}

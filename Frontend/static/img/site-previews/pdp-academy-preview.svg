@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" fill="none">
+<defs>
+<linearGradient id="bg" x1="94" y1="60" x2="1060" y2="720" gradientUnits="userSpaceOnUse"><stop stop-color="#F6FEFF"/><stop offset="1" stop-color="#F4F8FF"/></linearGradient>
+<linearGradient id="hero" x1="404" y1="182" x2="1040" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#002930"/><stop offset="0.55" stop-color="#005F69"/><stop offset="1" stop-color="#00B7C7"/></linearGradient>
+<filter id="shadow" x="0" y="0" width="1200" height="760" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="28" stdDeviation="20" flood-color="#002930" flood-opacity="0.16"/></filter>
+</defs>
+<rect width="1200" height="760" rx="42" fill="url(#bg)"/>
+<rect x="72" y="70" width="1056" height="620" rx="34" fill="#fff" filter="url(#shadow)"/>
+<rect x="72" y="70" width="1056" height="76" rx="34" fill="#F7FCFD"/>
+<circle cx="126" cy="108" r="10" fill="#FF6B6B"/><circle cx="156" cy="108" r="10" fill="#FFC247"/><circle cx="186" cy="108" r="10" fill="#00C787"/>
+<rect x="236" y="92" width="340" height="32" rx="16" fill="#EDF8FA"/>
+<text x="270" y="113" fill="#4B6B71" font-size="18" font-family="Arial, sans-serif">https://pdpa.uz</text>
+<rect x="112" y="188" width="262" height="422" rx="26" fill="#F7FCFD"/>
+<text x="140" y="236" fill="#007985" font-size="18" font-family="Arial, sans-serif" font-weight="700">Bo‘limlar</text>
+<rect x="140" y="264" width="200" height="44" rx="16" fill="#E8FBFD"/>
+<rect x="140" y="320" width="200" height="44" rx="16" fill="#ECFFF6"/>
+<rect x="140" y="376" width="200" height="44" rx="16" fill="#FFF8E8"/>
+<rect x="140" y="432" width="200" height="44" rx="16" fill="#F0F3FF"/>
+<rect x="140" y="488" width="200" height="44" rx="16" fill="#F7F0FF"/>
+<rect x="404" y="188" width="634" height="216" rx="34" fill="url(#hero)"/>
+<text x="442" y="246" fill="#B9F8FB" font-size="24" font-family="Arial, sans-serif" font-weight="700">PDP Academy</text>
+<text x="442" y="308" fill="#FFFFFF" font-size="50" font-family="Arial, sans-serif" font-weight="800">Yirik kompaniyalar sari</text>
+<text x="442" y="364" fill="#FFFFFF" font-size="50" font-family="Arial, sans-serif" font-weight="800">ilk qadam</text>
+<text x="442" y="396" fill="#DDFEFF" font-size="23" font-family="Arial, sans-serif">intensiv ta’lim va kariyera uchun tayyorgarlik</text>
+<rect x="404" y="434" width="196" height="146" rx="26" fill="#F7FCFD"/>
+<rect x="622" y="434" width="196" height="146" rx="26" fill="#F7FCFD"/>
+<rect x="840" y="434" width="196" height="146" rx="26" fill="#F7FCFD"/>
+<text x="436" y="476" fill="#008F70" font-size="18" font-family="Arial, sans-serif">Boshlang‘ich maosh</text>
+<text x="436" y="530" fill="#002930" font-size="44" font-family="Arial, sans-serif" font-weight="800">$700</text>
+<text x="654" y="476" fill="#008F70" font-size="18" font-family="Arial, sans-serif">Ishga joylashish</text>
+<text x="654" y="530" fill="#002930" font-size="44" font-family="Arial, sans-serif" font-weight="800">90%</text>
+<text x="872" y="476" fill="#008F70" font-size="18" font-family="Arial, sans-serif">Bitiruvchilar</text>
+<text x="872" y="530" fill="#002930" font-size="44" font-family="Arial, sans-serif" font-weight="800">5000+</text>
+<rect x="404" y="604" width="632" height="40" rx="20" fill="#002930" fill-opacity="0.05"/>
+<text x="438" y="631" fill="#006F7A" font-size="18" font-family="Arial, sans-serif" font-weight="700">Preview card — saytdagi asosiy hero va statistik mazmundan ilhomlangan vizual</text>
+</svg>

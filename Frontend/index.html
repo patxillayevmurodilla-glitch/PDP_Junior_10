@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html lang="uz">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bosh sahifa — PDP JUNIOR</title>
+
+<link href="static/css/main.css?v=10" rel="stylesheet"/>
+<meta content="PDP Junior — bolalar uchun IT kurslari, tajribali mentorlar va o‘quvchilar yaratgan loyihalar." name="description"/><meta content="#002930" name="theme-color"/><link href="static/img/pdp-junior-icon.png" rel="icon" type="image/png"/><link href="static/css/refinements.css?v=10" rel="stylesheet"/><link href="static/css/global-controls.css?v=10" rel="stylesheet"/><link href="static/css/mobile-fixes.css?v=10" rel="stylesheet"/><link rel="stylesheet" href="static/css/orbit.css?v=10">
+ <script src="static/js/orbit.js?v=10" defer></script>
+ <link rel="stylesheet" href="static/css/upgrade.css?v=10"><link rel="stylesheet" href="static/css/polish-10.css?v=10.3">
+<script src="static/js/polish-10.js?v=10" defer></script>
+</head>
+<body id="junior" data-page="index">
+<script src="static/js/launch.js?v=10"></script><a class="skip-link" href="#main-content">Asosiy tarkibga o‘tish</a>
+<div class="toast" id="toast"></div>
+<!-- MOBILE NAV -->
+<div aria-hidden="true" aria-label="Mobil menyu" class="mnav" id="mnav" role="navigation"><button aria-label="Menyuni yopish" class="mnav-close" onclick="closemob()" type="button">×</button>
+<a aria-current="page" href="index.html" onclick="closemob()">🏠 Bosh sahifa</a>
+<a href="about.html" onclick="closemob()">ℹ️ Biz haqimizda</a>
+<a href="heroes.html" onclick="closemob()">🏆 Oy qahramonlari</a>
+<a href="gallery.html" onclick="closemob()">🖼️ Galereya</a>
+<a href="contact.html" onclick="closemob()">📞 Aloqa</a>
+<button class="btn btn-f" onclick="openAriza();closemob()" style="margin-top:10px" type="button">📝 Ariza qoldirish</button>
+</div>
+<!-- NAV -->
+<nav>
+<a aria-current="page" class="logo" href="index.html">
+<img decoding="async" alt="PDP Junior logotipi" class="logo-img" src="static/img/pdp-junior-logo.png"/>
+<div class="logo-text">
+<strong>PDP Junior</strong>
+<span>Academy</span>
+</div>
+</a>
+<div class="nav-links">
+<a aria-current="page" class="active" href="index.html">Bosh sahifa</a>
+<a href="about.html">Biz haqimizda</a>
+<a href="heroes.html">Oy qahramonlari</a>
+<a href="gallery.html">Galereya</a>
+<a href="contact.html">Aloqa</a>
+</div>
+<div class="nav-acts">
+<a class="btn btn-o" href="login.html" style="text-decoration:none">Kirish</a>
+<button aria-controls="mnav" aria-expanded="false" aria-label="Menyuni ochish" class="burger" onclick="togglemob()" type="button"><span></span><span></span><span></span></button>
+</div>
+</nav><main class="public-main" id="main-content">
+<!-- HERO -->
+<section id="home">
+<div class="hero">
+<div class="hero-shell">
+  <div class="hcontent">
+    <div class="orb-label"><i></i> Bolalar uchun IT akademiya</div>
+    <h1 class="htitle">Birinchi koddan<br><span>katta loyihalargacha</span></h1>
+    <p class="hsub">Farzandingiz Scratch, Python, Frontend va robototexnika darslarida o‘yin, sayt va robotlar yaratishni o‘rganadi.</p>
+    <div class="hctas"><a class="hbtn hbtn-p" href="#courses">Kurslarni ko‘rish <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+    <a class="hbtn hbtn-s" href="practice.html">Bepul IT mashq</a></div>
+    <img class="orbit-art" fetchpriority="high" src="static/img/orbit.webp" alt="Noutbuk bilan uchayotgan PDP Junior roboti">
+  </div>
+  <aside aria-label="Konsultatsiya uchun ariza" class="hero-lead-card">
+<div class="hero-lead-kicker">Bepul konsultatsiya</div>
+<h2>Kurs tanlashda yordam beramiz</h2>
+<p>Ismingiz va telefon raqamingizni qoldiring. Siz bilan bog‘lanamiz.</p>
+<form class="hero-lead-form" onsubmit="submitHeroLead(event)">
+<label for="hero-lead-name">Ism</label>
+<input autocomplete="name" id="hero-lead-name" placeholder="Ismingiz" required="" type="text"/>
+<label for="hero-lead-phone">Telefon</label>
+<div class="hero-phone-field">
+<span aria-hidden="true" class="hero-phone-flag"><img decoding="async" alt="O'zbekiston bayrog'i" class="hero-phone-flag-img" src="static/img/uzbekistan-flag.svg"/></span>
+<strong>+998</strong>
+<input autocomplete="tel" id="hero-lead-phone" inputmode="numeric" placeholder="00-000-00-00" required="" type="tel"/>
+</div>
+<div class="hero-lead-error" id="hero-lead-error" role="alert"></div>
+<button class="hero-lead-submit" type="submit">Ariza yuborish →</button>
+</form>
+</aside>
+</div>
+</div>
+<div role="navigation" id="quick-links" aria-label="O‘quvchi kabineti">
+<a href="bilim.html"><i><svg viewBox="0 0 24 24"><path d="M8 4H5a1 1 0 0 0-1 1v15h16V5a1 1 0 0 0-1-1h-3M9 2h6v4H9zM8 12l3 3 5-5"/></svg></i><span><b>Bilimni tekshirish</b><small>Testlar va javoblar tahlili</small></span></a>
+<a href="coin.html"><i><em class="token">★</em></i><span><b>Coinlarim</b><small>Balans va jamg‘arish maqsadi</small></span></a>
+<a href="shop.html"><i><svg viewBox="0 0 24 24"><path d="M4 8h16l1 13H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg></i><span><b>Coin do‘koni</b><small>Sovg‘alar va buyurtmalar</small></span></a>
+</div>
+<!-- STATS -->
+<div class="home-stats-wrap">
+<div class="ssec aos">
+<div class="shdr c" style="margin-bottom:44px"><span class="stag">📊 Natijalar</span><h2 class="stitle">Raqamlarda muvaffaqiyat 🏆</h2></div>
+<div class="sgrid">
+<div class="sitem"><div class="snum">3,000+</div><div class="slbl">Bitiruvchi va o‘quvchi</div></div>
+<div class="sitem"><div class="snum">96%</div><div class="slbl">Mamnuniyat</div></div>
+<div class="sitem"><div class="snum">200+</div><div class="slbl">Yaratilgan loyiha</div></div>
+<div class="sitem"><div class="snum">6</div><div class="slbl">Filial va lab</div></div>
+</div>
+</div>
+</div>
+<!-- WHY US -->
+<div class="home-why-wrap">
+<div class="shdr aos"><span class="stag pk">💡 Ustunligimiz</span><h2 class="stitle">Nima uchun biz? 🌟</h2><p class="ssub">Farzandingizni IT, muhandislik va ijodiy fikrlashga qulay muhitda o‘rgatamiz.</p></div>
+<div class="wgrid" style="margin-bottom:60px">
+<div class="wcard aos"><div class="wicon" style="background:linear-gradient(135deg,#fef3c7,#fde66a)">🤖</div><h3>Portal yordamchisi</h3><p>Kurslar, darslar va shaxsiy kabinet haqida tez-tez so‘raladigan savollarga javob oling.</p></div>
+<div class="wcard aos" style="transition-delay:.06s"><div class="wicon" style="background:linear-gradient(135deg,var(--pkl),#fecdd3)">👨‍🏫</div><h3>Tajribali Mentorlar</h3><p>50+ mentor, har biri bolalar bilan individual ishlash tajribasiga ega. Amaliy darslar va real loyihalar orqali ta'lim beradigan mutaxassislar.</p></div>
+<div class="wcard aos" style="transition-delay:.16s"><div class="wicon" style="background:linear-gradient(135deg,var(--bll),#bae6fd)">📊</div><h3>Progress Monitoring</h3><p>Har dars ota-onalarga bola rivojlanishi bo'yicha batafsil hisobot yuboriladi. Har 3 oyda bolalar o'rgangan bilimlarini hammaga real loyiha ko'rinishida taqdim etishadi.</p></div>
+<div class="wcard aos" style="transition-delay:.24s"><div class="wicon" style="background:linear-gradient(135deg,var(--grl),#a7f3d0)">🏅</div><h3>Sertifikatlar</h3><p>Kurs tugagach maxsus sertifikat beriladi — bolalarning egallagan bilim va ko'nikmalarini ko'rsatib, keyingi bosqichlarda ularga motivatsiya beradi.</p></div>
+</div>
+</div>
+<!-- COURSES ON HOME -->
+<div class="home-content-section home-courses-section" id="courses">
+<div class="shdr c aos"><span class="stag bl">📚 Kurslar</span><h2 class="stitle">Bizning kurslar</h2><p class="ssub">Farzandingiz qiziqishiga mos yo‘nalishni tanlang va shu sahifaning o‘zida ariza qoldiring</p></div>
+<div class="showcase-carousel course-carousel aos" id="courseCarousel"><div class="showcase-viewport"><div aria-label="Kurslar ro‘yxati" class="cgrid showcase-track course-track" id="courseTrack" tabindex="0" style="margin-bottom:36px">
+<div class="ccard ct-en aos"><div class="cthumb"><div class="course-logo-image-wrap"><img decoding="async" alt="Scratch logo" class="course-logo-image" src="static/img/course-logos/scratch.webp"/></div></div><div class="cbody"><span class="ctag tag-en">Scratch</span><h3 class="ctitle">Scratch</h3><p class="cdesc">Bolalar uchun blokli dasturlash, animatsiya va o‘yinlar yaratish bo‘yicha qiziqarli kurs.</p></div><div class="cfoot course-foot-clean"><button class="cenroll" onclick="openCourseAriza(this.closest('.ccard').querySelector('.ctitle').textContent)" type="button">Yozilish</button></div></div>
+<div class="ccard ct-il aos" style="transition-delay:.08s"><div class="cthumb"><div class="course-logo-image-wrap"><img decoding="async" alt="Python logo" class="course-logo-image" src="static/img/course-logos/python.webp"/></div></div><div class="cbody"><span class="ctag tag-il">Python</span><h3 class="ctitle">Python</h3><p class="cdesc">Algoritmlar, mantiqiy fikrlash va dasturlash asoslarini amaliy loyihalar bilan o‘rganish.</p></div><div class="cfoot course-foot-clean"><button class="cenroll" onclick="openCourseAriza(this.closest('.ccard').querySelector('.ctitle').textContent)" type="button">Yozilish</button></div></div>
+<div class="ccard ct-ma aos" style="transition-delay:.16s"><div class="cthumb"><div class="course-logo-image-wrap"><img decoding="async" alt="Frontend logo" class="course-logo-image" src="static/img/course-logos/frontend.webp"/></div></div><div class="cbody"><span class="ctag tag-ma">Frontend</span><h3 class="ctitle">Frontend</h3><p class="cdesc">HTML, CSS va JavaScript asoslari orqali zamonaviy web sahifalar yaratishni o‘rganing.</p></div><div class="cfoot course-foot-clean"><button class="cenroll" onclick="openCourseAriza(this.closest('.ccard').querySelector('.ctitle').textContent)" type="button">Yozilish</button></div></div>
+<div class="ccard ct-ro aos" style="transition-delay:.24s"><div class="cthumb"><div class="course-logo-image-wrap"><img decoding="async" alt="Robototexnika logo" class="course-logo-image" src="static/img/course-logos/robot-twemoji.svg"/></div></div><div class="cbody"><span class="ctag tag-ro">Robototexnika</span><h3 class="ctitle">Robototexnika</h3><p class="cdesc">Robot yasash, sensorlar bilan ishlash va muhandislik fikrlashni rivojlantiruvchi kurs.</p></div><div class="cfoot course-foot-clean"><button class="cenroll" onclick="openCourseAriza(this.closest('.ccard').querySelector('.ctitle').textContent)" type="button">Yozilish</button></div></div>
+</div><div aria-hidden="true" class="showcase-fade showcase-fade-left"></div><div aria-hidden="true" class="showcase-fade showcase-fade-right"></div><button aria-label="Oldingi kurs" class="showcase-arrow showcase-arrow-prev" id="coursePrev" onclick="moveShowcase('course',-1)" type="button"><span aria-hidden="true">‹</span></button><button aria-label="Keyingi kurs" class="showcase-arrow showcase-arrow-next" id="courseNext" onclick="moveShowcase('course',1)" type="button"><span aria-hidden="true">›</span></button></div></div>
+</div>
+<!-- MENTORS ON HOME -->
+<div class="home-content-section home-mentors-section" id="teachers">
+<div class="shdr c aos"><span class="stag gr">👨‍🏫 Jamoa</span><h2 class="stitle">Bizning mentorlar 🌟</h2><p class="ssub">Farzandingizga bilim, motivatsiya va amaliy ko‘nikma beradigan tajribali mutaxassislar.</p></div>
+<div class="showcase-carousel mentor-carousel aos" id="mentorCarousel"><div class="showcase-viewport"><div aria-label="Mentorlar ro‘yxati" class="tgrid showcase-track mentor-track" id="mentorTrack" tabindex="0">
+<article class="tcard"><div class="tphoto-wrap"><div class="tphoto"><img decoding="async" alt="Abror Abdusaidov" loading="lazy" src="static/img/mentor/mentor-1.webp"/></div></div><h3 class="tname">Abror Abdusaidov</h3><div class="tsubj" data-i18n-keep style="color:#1d4ed8">Scratch</div><p class="tbio">Scratch dasturlashni o‘yinlar, animatsiyalar va qiziqarli topshiriqlar orqali o‘rgatadi.</p><div class="tstats"><span><img decoding="async" class="badge-icon" alt="" src="static/img/course-logos/scratch.webp"/>Scratch</span><span>🎯 Amaliy dars</span></div></article>
+<article class="tcard"><div class="tphoto-wrap"><div class="tphoto"><img decoding="async" alt="Asilbek Mamadaliyev" loading="lazy" src="static/img/mentor/mentor-2.webp"/></div></div><h3 class="tname">Asilbek Mamadaliyev</h3><div class="tsubj" data-i18n-keep style="color:#be123c">Robotatexnika</div><p class="tbio">Robotatexnika yo‘nalishida texnik ijodkorlik va amaliy loyiha ko‘nikmalarini rivojlantiradi.</p><div class="tstats"><span><img decoding="async" class="badge-icon" alt="" src="static/img/course-logos/robot-twemoji.svg"/>Robotatexnika</span><span>🧩 Texnik loyiha</span></div></article>
+<article class="tcard"><div class="tphoto-wrap"><div class="tphoto"><img decoding="async" alt="Oybek Xalimov" loading="lazy" src="static/img/mentor/mentor-3.webp"/></div></div><h3 class="tname">Oybek Xalimov</h3><div class="tsubj" data-i18n-keep style="color:#6d28d9">Python</div><p class="tbio">Python asoslarini mantiqiy fikrlash, masalalar va mini-loyihalar orqali tushunarli o‘rgatadi.</p><div class="tstats"><span><img decoding="async" class="badge-icon" alt="" src="static/img/course-logos/python.webp"/>Python</span><span>🧠 Mantiqiy fikrlash</span></div></article>
+<article class="tcard"><div class="tphoto-wrap"><div class="tphoto"><img decoding="async" alt="Abdurahmon Maxamedov" loading="lazy" src="static/img/mentor/mentor-4.webp"/></div></div><h3 class="tname">Abdurahmon Maxamedov</h3><div class="tsubj" data-i18n-keep style="color:#065f46">Frontend</div><p class="tbio">HTML, CSS va web sahifa yaratishni kreativ amaliy loyihalar orqali tushuntiradi.</p><div class="tstats"><span><img decoding="async" class="badge-icon" alt="" src="static/img/course-logos/frontend.webp"/>Frontend</span><span>💡 Web loyiha</span></div></article>
+<article class="tcard"><div class="tphoto-wrap"><div class="tphoto"><img decoding="async" alt="Jahongir Abdurahimov" loading="lazy" src="static/img/mentor/mentor-5.webp"/></div></div><h3 class="tname">Jahongir Abdurahimov</h3><div class="tsubj" data-i18n-keep style="color:#065f46">Frontend</div><p class="tbio">HTML, CSS va web sahifa yaratishni kreativ amaliy loyihalar orqali tushuntiradi.</p><div class="tstats"><span><img decoding="async" class="badge-icon" alt="" src="static/img/course-logos/frontend.webp"/>Frontend</span><span>💡 Web loyiha</span></div></article>
+<article class="tcard"><div class="tphoto-wrap"><div class="tphoto"><img decoding="async" alt="Saydullo Keldiyorov" loading="lazy" src="static/img/mentor/mentor-6.webp"/></div></div><h3 class="tname">Saydullo Keldiyorov</h3><div class="tsubj" data-i18n-keep style="color:#6d28d9">Python</div><p class="tbio">Python asoslarini mantiqiy fikrlash, masalalar va mini-loyihalar orqali tushunarli o‘rgatadi.</p><div class="tstats"><span><img decoding="async" class="badge-icon" alt="" src="static/img/course-logos/python.webp"/>Python</span><span>🧠 Mantiqiy fikrlash</span></div></article>
+<article class="tcard"><div class="tphoto-wrap"><div class="tphoto"><img decoding="async" alt="Shohruh Abdurahmonov" loading="lazy" src="static/img/mentor/mentor-7.webp"/></div></div><h3 class="tname">Shohruh Abdurahmonov</h3><div class="tsubj" data-i18n-keep style="color:#065f46">Frontend</div><p class="tbio">HTML, CSS va web sahifa yaratishni kreativ amaliy loyihalar orqali tushuntiradi.</p><div class="tstats"><span><img decoding="async" class="badge-icon" alt="" src="static/img/course-logos/frontend.webp"/>Frontend</span><span>💡 Web loyiha</span></div></article>
+<article class="tcard"><div class="tphoto-wrap"><div class="tphoto"><img decoding="async" alt="Asadbek Erkinov" loading="lazy" src="static/img/mentor/mentor-8.webp"/></div></div><h3 class="tname">Asadbek Erkinov</h3><div class="tsubj" data-i18n-keep style="color:#065f46">Frontend</div><p class="tbio">HTML, CSS va web sahifa yaratishni kreativ amaliy loyihalar orqali tushuntiradi.</p><div class="tstats"><span><img decoding="async" class="badge-icon" alt="" src="static/img/course-logos/frontend.webp"/>Frontend</span><span>💡 Web loyiha</span></div></article>
+<article class="tcard"><div class="tphoto-wrap"><div class="tphoto"><img decoding="async" alt="Bahodir Isroilov" loading="lazy" src="static/img/mentor/mentor-9.webp"/></div></div><h3 class="tname">Bahodir Isroilov</h3><div class="tsubj" data-i18n-keep style="color:#be123c">Robotatexnika</div><p class="tbio">Robotatexnika yo‘nalishida texnik ijodkorlik va amaliy loyiha ko‘nikmalarini rivojlantiradi.</p><div class="tstats"><span><img decoding="async" class="badge-icon" alt="" src="static/img/course-logos/robot-twemoji.svg"/>Robotatexnika</span><span>🧩 Texnik loyiha</span></div></article>
+<article class="tcard"><div class="tphoto-wrap"><div class="tphoto"><img decoding="async" alt="Shohruh Abdurahmonov" loading="lazy" src="static/img/mentor/mentor-10.webp"/></div></div><h3 class="tname">Shohruh Abdurahmonov</h3><div class="tsubj" data-i18n-keep style="color:#6d28d9">Python</div><p class="tbio">Python asoslarini mantiqiy fikrlash, masalalar va mini-loyihalar orqali tushunarli o‘rgatadi.</p><div class="tstats"><span><img decoding="async" class="badge-icon" alt="" src="static/img/course-logos/python.webp"/>Python</span><span>🧠 Mantiqiy fikrlash</span></div></article>
+</div><div aria-hidden="true" class="showcase-fade showcase-fade-left"></div><div aria-hidden="true" class="showcase-fade showcase-fade-right"></div><button aria-label="Oldingi mentor" class="showcase-arrow showcase-arrow-prev" id="mentorPrev" onclick="moveShowcase('mentor',-1)" type="button"><span aria-hidden="true">‹</span></button><button aria-label="Keyingi mentor" class="showcase-arrow showcase-arrow-next" id="mentorNext" onclick="moveShowcase('mentor',1)" type="button"><span aria-hidden="true">›</span></button></div></div>
+</div>
+<!-- STUDENT PORTFOLIO -->
+<div class="home-content-section home-portfolio-section" id="portfolio">
+<div class="portfolio-section-head aos"><div class="portfolio-section-copy"><span class="stag pu">🚀 Portfolio</span><h2 class="stitle">O‘quvchilarimizning qilgan ishlari</h2></div><a class="portfolio-view-all" href="gallery.html">Barchasini ko‘rish</a></div><div class="showcase-carousel portfolio-carousel aos" id="portfolioCarousel"><div class="showcase-viewport"><div aria-label="O‘quvchilar portfoliolari" aria-live="polite" class="portfolio-grid showcase-track" id="portfolioGrid" tabindex="0"></div><div aria-hidden="true" class="showcase-fade showcase-fade-left"></div><div aria-hidden="true" class="showcase-fade showcase-fade-right"></div><button aria-label="Oldingi loyiha" class="showcase-arrow showcase-arrow-prev" id="portfolioPrev" onclick="moveShowcase('portfolio',-1)" type="button"><span aria-hidden="true">‹</span></button><button aria-label="Keyingi loyiha" class="showcase-arrow showcase-arrow-next" id="portfolioNext" onclick="moveShowcase('portfolio',1)" type="button"><span aria-hidden="true">›</span></button></div></div>
+
+</div>
+<!-- BRANCHES ON HOME -->
+<div class="home-content-section home-branches-section" id="branches">
+<div class="portfolio-section-head branch-section-head aos"><div class="portfolio-section-copy"><span class="stag bl">📍 Filiallar</span><h2 class="stitle">Sizga yaqin filialni tanlang</h2><p class="ssub">Mavjud filiallar, ish vaqti va aniq Google Maps locationlari bir joyda.</p></div><a class="portfolio-view-all branch-call-link" href="tel:+998787777477">Qo‘ng‘iroq qilish</a></div>
+<div class="showcase-carousel branch-carousel aos" id="branchCarousel"><div class="showcase-viewport"><div aria-label="PDP Junior filiallari" aria-live="polite" class="bgrid showcase-track branch-track" id="branchGrid" tabindex="0"></div><div aria-hidden="true" class="showcase-fade showcase-fade-left"></div><div aria-hidden="true" class="showcase-fade showcase-fade-right"></div><button aria-label="Oldingi filial" class="showcase-arrow showcase-arrow-prev" id="branchPrev" onclick="moveShowcase('branch',-1)" type="button"><span aria-hidden="true">‹</span></button><button aria-label="Keyingi filial" class="showcase-arrow showcase-arrow-next" id="branchNext" onclick="moveShowcase('branch',1)" type="button"><span aria-hidden="true">›</span></button></div></div>
+</div>
+</section>
+<!-- FOOTER -->
+</main><footer id="site-footer">
+<div class="fgrid">
+<div class="fbrand"><a aria-current="page" aria-label="PDP Junior bosh sahifasi" class="footer-logo footer-brand-lockup" href="index.html"><img decoding="async" alt="PDP Junior" class="footer-wordmark" src="static/img/pdp-junior-logo-on-dark.png"/></a><p>Bolalar uchun IT va robototexnika bo‘yicha zamonaviy akademiya. 3,000+ o'quvchi, 50+ mentor, bir nechta filial.</p><div class="fsocials"><a aria-label="Telefon qilish" class="sbtn social-link" href="tel:+998787777477">☎️</a><a aria-label="Telegram" class="sbtn social-link" href="https://t.me/pdp_junior" rel="noopener noreferrer" target="_blank">✈️</a></div></div>
+<div class="fcol"><h4>Kurslar</h4><ul>
+<li><a href="#courses">Scratch</a></li><li><a href="#courses">Python</a></li>
+<li><a href="#courses">Frontend</a></li><li><a href="#courses">Robototexnika</a></li>
+</ul></div>
+<div class="fcol"><h4>Kompaniya</h4><ul>
+<li><a href="about.html">Biz haqimizda</a></li><li><a href="heroes.html">Oy qahramonlari</a></li><li><a href="#teachers">Mentorlar</a></li>
+<li><a href="#portfolio">Portfolio</a></li>
+<li><a href="gallery.html">Galereya</a></li><li><a href="#branches">Filiallar</a></li>
+<li><a href="contact.html">Bog'lanish</a></li>
+</ul></div>
+<div class="fcol"><h4>Aloqa</h4><ul>
+<li><a href="tel:+998787777477">+998 78 777-74-77</a></li>
+<li><a href="https://t.me/pdp_junior" rel="noopener noreferrer" target="_blank">Telegram: @pdp_junior</a></li>
+<li><span style="color:rgba(255,255,255,.76);font-weight:700">Ish vaqti: 09:00–18:00</span></li>
+</ul></div>
+</div>
+<div class="fbot"><p>© <span data-current-year="">2026</span> PDP JUNIOR. Barcha huquqlar himoyalangan. 💛</p><p>Privacy Policy · Foydalanish shartlari</p></div>
+</footer>
+<!-- AI FAB -->
+<button aria-controls="chatwin" aria-expanded="false" aria-label="PDP Junior robot yordamchi" class="pdp-robot-fab" id="fab" onclick="toggleChat()" type="button">
+<span class="robot-antenna"><i></i></span>
+<span class="robot-logo-head">
+<span class="robot-head-ring"></span>
+<img decoding="async" alt="PDP Junior logo belgisi" src="static/img/pdp-junior-icon.png"/>
+</span>
+<span class="robot-body">
+<span class="robot-arm left"></span>
+<span class="robot-arm right"></span>
+<span class="robot-core"></span>
+<span class="robot-leg left"></span>
+<span class="robot-leg right"></span>
+</span>
+<span class="robot-shadow"></span>
+</button>
+<div aria-hidden="true" aria-live="polite" id="chatwin">
+<div class="chdr"><div class="chdri"><div class="chav robot-chat-avatar"><img decoding="async" alt="" src="static/img/pdp-junior-icon.png"/></div><div><div class="cname">PDP Junior yordamchi</div><div class="cst"><span class="stdot"></span>Online</div></div></div><button aria-label="AI oynasini yopish" class="cx" onclick="toggleChat()" type="button">✕</button></div>
+<div class="cmsgs" id="chat-msgs"><div class="cmsg bot"><div class="mav robot-msg-avatar"><img decoding="async" alt="" src="static/img/pdp-junior-icon.png"/></div><div class="mbub">Assalomu alaykum! 👋 Kurslar, narxlar yoki manzil haqida savollaringizga javob beraman!</div></div></div>
+<div class="qrps" id="qrps">
+<button class="qr" onclick="sendQuick(this.textContent)" type="button">📚 Kurslar</button>
+<button class="qr" onclick="sendQuick(this.textContent)" type="button">💰 Narxlar</button>
+<button class="qr" onclick="sendQuick(this.textContent)" type="button">📍 Manzil</button>
+<button class="qr" onclick="sendQuick(this.textContent)" type="button">✍️ Yozilish</button>
+</div>
+<div class="cinp"><input aria-label="Yordamchiga xabar yozish" id="chat-input" onkeydown="if(event.key==='Enter')sendChat()" placeholder="Xabar yozing... 💬" type="text"/><button aria-label="Xabar yuborish" class="csend" onclick="sendChat()" type="button">➤</button></div>
+</div>
+<!-- ARIZA MODAL -->
+<div aria-modal="true" class="mov" id="ariza-modal" role="dialog" style="display:none">
+<div class="modal" style="max-width:460px">
+<button aria-label="Oynani yopish" class="mx" onclick="closeAriza()" type="button">✕</button>
+<div id="ariza-content">
+<!-- Ariza shakli -->
+<div id="ariza-form-block">
+<div style="font-size:2.5rem;text-align:center;margin-bottom:6px">📝</div>
+<h2 style="font-family:var(--fh);font-size:1.5rem;margin-bottom:5px;text-align:center">Ariza qoldirish</h2>
+<p style="color:var(--txd);font-size:.675rem;font-weight:600;margin-bottom:22px;text-align:center">Ma'lumotlaringizni qoldiring — biz siz bilan bog'lanamiz!</p>
+<div class="fg"><label for="ariza-ism" style="display:block;font-size:.65rem;font-weight:600;margin-bottom:7px;color:var(--txd)">Ismingiz *</label>
+<input autocomplete="name" class="form-inp" id="ariza-ism" oninput="clearArizaErr()" placeholder="Ism va familiya" type="text"/></div>
+<div class="fg"><label for="ariza-tel" style="display:block;font-size:.65rem;font-weight:600;margin-bottom:7px;color:var(--txd)">Telefon *</label>
+<input autocomplete="tel" class="form-inp" id="ariza-tel" inputmode="tel" oninput="clearArizaErr()" placeholder="+998 90 123 45 67" type="tel"/></div>
+<div class="fg"><label for="ariza-kurs" style="display:block;font-size:.65rem;font-weight:600;margin-bottom:7px;color:var(--txd)">Qiziqadigan kurs</label>
+<select class="form-inp" id="ariza-kurs">
+<option value="">— Kursni tanlang —</option>
+<option>Scratch</option><option>Python</option>
+<option>Frontend</option><option>Robototexnika</option>
+</select>
+</div>
+<div id="ariza-err" style="display:none;color:#be123c;font-size:.62rem;font-weight:700;margin-bottom:10px;background:var(--pkl);padding:6px 12px;border-radius:6px">⚠️ Xatolik</div>
+<button class="btn btn-f" id="ariza-btn" onclick="submitAriza()" style="width:100%;padding:14px;font-size:1rem;border-radius:50px" type="button">📨 Ariza yuborish</button>
+<p style="text-align:center;margin-top:14px;font-size:.6rem;color:var(--txm);font-weight:600">Biz 09:00 dan 18:00 gacha bog'lanamiz 📞</p>
+</div>
+</div>
+</div>
+</div>
+<!-- RAHMAT MODAL -->
+<div aria-modal="true" class="mov" id="rahmat-modal" role="dialog" style="display:none">
+<div class="modal" style="max-width:440px;text-align:center">
+<button aria-label="Oynani yopish" class="mx" onclick="closeRahmat()" type="button">✕</button>
+<div style="font-size:3.5rem;margin-bottom:10px">🎉</div>
+<div style="display:flex;justify-content:center;gap:6px;font-size:1.5rem;margin-bottom:16px">⭐⭐⭐</div>
+<h2 style="font-family:var(--fh);font-size:1.6rem;margin-bottom:10px;color:var(--tx)">Rahmat, <span id="rahmat-ism" style="color:var(--yd)">do'stim</span>!</h2>
+<p style="color:var(--txd);font-size:.95rem;font-weight:600;line-height:1.7;margin-bottom:20px">Arizangiz muvaffaqiyatli qabul qilindi! 🎓<br/>Tez orada siz bilan bog'lanamiz.</p>
+<!-- Kutish kartochkasi -->
+<div style="background:linear-gradient(135deg,var(--y),var(--or));border-radius:20px;padding:22px 20px;margin-bottom:20px;box-shadow:0 6px 26px rgba(251,191,36,.4)">
+<div style="font-size:1.4rem;margin-bottom:6px">📅</div>
+<div style="font-family:var(--fh);font-size:1.2rem;color:#fff;margin-bottom:6px">Sizni kutamiz!</div>
+<div style="color:rgba(255,255,255,.95);font-size:.95rem;font-weight:700;line-height:1.7">
+        ⏰ Ertaga <strong>soat 09:00</strong> dan<br/>
+<strong>kechki 18:00</strong> gacha<br/>
+        farzandingiz bilan keling! 👨‍👩‍👧
+      </div>
+<div style="background:rgba(255,255,255,.2);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:.64rem;color:#fff;font-weight:700">
+        📍 Eng yaqin filialni tanlang
+      </div>
+</div>
+<div style="display:flex;gap:6px;justify-content:center;margin-bottom:16px;flex-wrap:wrap">
+<div style="background:var(--grl);border:2px solid var(--gr);border-radius:50px;padding:6px 14px;font-size:.76rem;font-weight:600;color:#065f46">✅ Bepul konsultatsiya</div>
+<div style="background:var(--bll);border:2px solid var(--bl);border-radius:50px;padding:6px 14px;font-size:.76rem;font-weight:600;color:#0369a1">📚 Sinov darsi</div>
+<div style="background:var(--pul);border:2px solid var(--pu);border-radius:50px;padding:6px 14px;font-size:.76rem;font-weight:600;color:#7c3aed">🎁 Sovg'a</div>
+</div>
+<p style="font-size:.66rem;font-weight:700;color:var(--txd)">Kuniz xayrli o'tsin! ☀️</p>
+<button class="btn btn-f" onclick="closeRahmat()" style="margin-top:16px;width:100%;padding:13px;font-size:.95rem;border-radius:50px" type="button">🏠 Bosh sahifaga qaytish</button>
+<p id="rahmat-cd" style="font-size:.76rem;color:var(--txm);margin-top:10px;font-weight:600">Bu oyna <span id="cd-sec" style="color:var(--yd);font-weight:600">10</span> soniyadan keyin yopiladi</p>
+</div>
+</div>
+<div aria-modal="true" class="mov" id="cmod" role="dialog"><div class="modal" style="max-width:520px"><button aria-label="Oynani yopish" class="mx" onclick="document.getElementById('cmod').classList.remove('open')" type="button">✕</button><div id="cmod-content"></div></div></div>
+<script src="static/js/config.js?v=10.2"></script>
+<script src="static/js/api-client.js?v=10"></script>
+<script src="static/js/main.js?v=10.2"></script>
+<script src="static/js/site.js?v=10"></script><script src="static/js/portal-settings.js?v=10"></script><script src="static/js/global-controls.js?v=10"></script></body>
+</html>

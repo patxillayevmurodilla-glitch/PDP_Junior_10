@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4.56 9.39 475.76 201.99" role="img" aria-labelledby="title desc">
+  <title id="title">PDP Junior</title><desc id="desc">PDP Junior vector logo</desc>
+  <defs>
+    <linearGradient id="juniorG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00e0ef"/><stop offset="1" stop-color="#00c9d8"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(10 10)">
+    <circle cx="100" cy="100" r="94" fill="url(#juniorG)"/>
+    <rect x="36" y="64" width="128" height="72" rx="34" fill="#002f37"/>
+    <path d="M66 88l24 12-24 12" fill="none" stroke="#00e0ef" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M116 100h24" fill="none" stroke="#00e0ef" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="800">
+    <text x="235" y="92" font-size="82" fill="#002f37" letter-spacing="2">PDP</text>
+    <text x="235" y="174" font-size="78" fill="#00cddd" letter-spacing="-1">Junior</text>
+  </g>
+</svg>

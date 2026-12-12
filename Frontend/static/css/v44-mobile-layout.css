@@ -1,0 +1,424 @@
+/* PDP Junior — v44 layout & mobile refinements */
+
+.dashboard-page .dashboard-current-lesson-big{
+  margin-top:10px;
+  color:#0f6f78;
+  font-size:.82rem;
+  line-height:1.45;
+  font-weight:800;
+}
+.dashboard-page .dashboard-current-lesson-big b{
+  display:block;
+  margin-top:4px;
+  color:#10363c;
+  font-family:'Manrope','Inter',sans-serif;
+  font-size:1.08rem;
+  line-height:1.18;
+  font-weight:900;
+  letter-spacing:-.02em;
+}
+.dashboard-page .modules-panel .panel-heading > div,
+.dashboard-page .lesson-status-panel .panel-heading > div{min-width:0;}
+.dashboard-page .lesson-empty-state,
+.dashboard-page .module-empty-state{gap:20px;}
+
+.lessons-data-page .lesson-workspace-head > .lesson-search-wrap{display:none !important;}
+/* Qidiruv yashirilgan, breadcrumb ham bo‘sh bo‘lsa — sarlavha chizig‘ining o‘zi ham ko‘rinmasin */
+.lessons-data-page .lesson-workspace-head:has(> .lesson-breadcrumb[hidden]){display:none !important;}
+.lessons-data-page .lesson-modules-toolbar{align-items:center;}
+.lessons-data-page .lesson-section-tools{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:12px;
+  min-width:min(100%,420px);
+}
+.lessons-data-page .lesson-section-tools .lesson-search-wrap{
+  flex:1 1 280px;
+  min-width:260px;
+}
+.lessons-data-page .lesson-section-tools .lesson-count-badge,
+.lessons-data-page .lesson-section-tools .lesson-module-summary-chip{
+  flex:0 0 auto;
+}
+.lessons-data-page .lesson-list.lesson-list-compact .lesson-module-button-compact.is-locked .lesson-module-description{
+  padding-right:56px;
+}
+
+.shop-filter-row{display:flex;flex-wrap:wrap;gap:10px;}
+.shop-filter-row .shop-tabs{width:100%;}
+.profile-content{display:grid;gap:18px;}
+
+@media (max-width: 920px){
+  .dashboard-page .dashboard-main-grid{grid-template-columns:1fr !important;gap:14px;}
+  .dashboard-page .dashboard-panel{min-height:0;}
+}
+
+@media (max-width: 760px){
+  .dashboard-page .panel-heading{flex-direction:column;align-items:flex-start;gap:10px;}
+  .dashboard-page .course-label,
+  .dashboard-page .status-chip{align-self:flex-start;}
+  .dashboard-page .module-empty-state,
+  .dashboard-page .lesson-empty-state{flex-direction:column;align-items:flex-start;}
+  .dashboard-page .module-panel-footer,
+  .dashboard-page .lesson-panel-footer{flex-direction:column;align-items:flex-start;gap:10px;}
+  .dashboard-page .dashboard-current-lesson-big b{font-size:1rem;}
+
+  .lessons-data-page .lesson-course-hero,
+  .lessons-data-page .lesson-workspace,
+  .lessons-data-page .lesson-test-card,
+  .lessons-data-page .lesson-back-btn,
+  .lessons-data-page .lesson-module-button-compact{border-radius:22px;}
+  .lessons-data-page .lesson-workspace-head{margin-bottom:8px;}
+  .lessons-data-page .lesson-breadcrumb{overflow:auto;white-space:nowrap;padding-bottom:4px;}
+  .lessons-data-page .lesson-section-tools{width:100%;justify-content:stretch;min-width:0;}
+  .lessons-data-page .lesson-section-tools .lesson-search-wrap{flex-basis:100%;min-width:0;}
+  .lessons-data-page .lesson-section-tools .lesson-count-badge,
+  .lessons-data-page .lesson-section-tools .lesson-module-summary-chip{width:100%;justify-content:center;}
+  .lessons-data-page .lesson-module-button-grid.lesson-module-button-grid-compact,
+  .lessons-data-page .lesson-list.lesson-list-compact{grid-template-columns:1fr !important;}
+
+  .shop-top-banner{display:flex;flex-direction:row;align-items:center;gap:12px;}
+  .shop-top-banner .stb-actions{gap:8px;}
+  .shop-top-banner .stb-icon{display:none;}
+  .shop-top-banner .sh-orders-btn{padding:8px 12px;font-size:.72rem;}
+  .shop-filter-row{flex-wrap:nowrap;overflow:auto;padding-bottom:4px;scrollbar-width:none;}
+  .shop-filter-row::-webkit-scrollbar{display:none;}
+  .shop-filter-row .shop-tabs{flex-wrap:nowrap;min-width:0;width:max-content;}
+  .shop-filter-row .sh-tab{flex:0 0 auto;white-space:nowrap;}
+  .shop-grid{grid-template-columns:1fr !important;}
+
+  .profile-hero-card{
+    grid-template-columns:auto minmax(0,1fr) !important;
+    justify-items:stretch;
+    text-align:left;
+    gap:14px 14px;
+  }
+  .profile-avatar-zone{margin:0;justify-self:start;}
+  .profile-identity-block{width:100%;text-align:left;}
+  .profile-display-meta{justify-content:flex-start;flex-wrap:wrap;}
+  .profile-hero-actions{width:100%;}
+  .profile-action-button{width:100%;}
+}
+
+@media (max-width: 520px){
+  .sp-content.dashboard-clean{padding-left:12px !important;padding-right:12px !important;}
+  .dashboard-page .dashboard-current-lesson-big{font-size:.78rem;}
+  .dashboard-page .dashboard-current-lesson-big b{font-size:.94rem;line-height:1.22;}
+  .dashboard-page .panel-heading h3{font-size:1.6rem;}
+  .dashboard-page .module-empty-state h4,
+  .dashboard-page .lesson-empty-copy h4{font-size:1.1rem;}
+
+  .lessons-data-page .lesson-section-head .lesson-section-copy h3{font-size:1.65rem;}
+  .lessons-data-page .lesson-module-button-compact{padding:16px;min-height:0;}
+  .lessons-data-page .lesson-module-button-compact .lesson-module-button-top{margin-bottom:10px;}
+
+  .shop-top-banner,
+  .profile-hero-card,
+  .profile-achievements-card{padding:18px 16px !important;}
+  .profile-stat-list{grid-template-columns:1fr 1fr !important;}
+}
+
+@media (max-width: 390px){
+  .profile-stat-list{grid-template-columns:1fr !important;}
+}
+
+/* PDP Junior — v45 dark-mode refinements */
+body.kt-theme-dark.dashboard-page .dashboard-current-lesson-big{
+  color:#73e7f2;
+}
+body.kt-theme-dark.dashboard-page .dashboard-current-lesson-big b{
+  color:#f4fdff;
+  text-shadow:0 1px 0 rgba(0,0,0,.12);
+}
+body.kt-theme-dark.dashboard-page .panel-heading p{
+  color:#9ec6cc;
+}
+body.kt-theme-dark.dashboard-page .status-chip{
+  background:#3b2e0a;
+  color:#ffd979;
+  border:1px solid rgba(255,217,121,.14);
+}
+body.kt-theme-dark.dashboard-page .course-label{
+  background:#13383e;
+  color:#89f1f8;
+  border:1px solid rgba(124,243,255,.12);
+}
+body.kt-theme-dark.dashboard-page .lesson-panel-footer,
+body.kt-theme-dark.dashboard-page .module-panel-footer{
+  color:#8eb2b8;
+}
+body.kt-theme-dark.dashboard-page .lesson-panel-footer svg,
+body.kt-theme-dark.dashboard-page .module-panel-footer svg{
+  color:#6fcfdb;
+}
+body.kt-theme-dark.dashboard-page .module-panel-footer a,
+body.kt-theme-dark.dashboard-page .lesson-empty-copy a{
+  color:#77edf7;
+}
+body.kt-theme-dark.dashboard-page .lesson-empty-copy h4,
+body.kt-theme-dark.dashboard-page .module-empty-state h4,
+body.kt-theme-dark.dashboard-page .lesson-details h4{
+  color:#f4fdff;
+}
+body.kt-theme-dark.dashboard-page .lesson-empty-copy p,
+body.kt-theme-dark.dashboard-page .module-empty-state p,
+body.kt-theme-dark.dashboard-page .lesson-details p,
+body.kt-theme-dark.dashboard-page .module-panel-footer span{
+  color:#a3c6cc;
+}
+
+body.kt-theme-dark.lessons-data-page .lesson-entry-button .lesson-module-button-action.compact-action{
+  margin-top:auto;
+  padding-top:8px;
+  border-top:1px solid rgba(124,243,255,.12);
+  color:#ebfdff !important;
+}
+body.kt-theme-dark.lessons-data-page .lesson-entry-button .lesson-module-button-action.compact-action > span:first-child{
+  color:#ebfdff !important;
+}
+body.kt-theme-dark.lessons-data-page .lesson-entry-button .lesson-module-arrow{
+  background:linear-gradient(135deg,#00deed,#00a8b4) !important;
+  border-color:transparent !important;
+  color:#002930 !important;
+  box-shadow:0 10px 22px rgba(0,224,239,.22) !important;
+}
+body.kt-theme-dark.lessons-data-page .lesson-entry-button.is-locked .lesson-module-button-action.compact-action{
+  border-top-color:rgba(255,255,255,.06);
+}
+body.kt-theme-dark.lessons-data-page .lesson-entry-button.is-locked .lesson-module-arrow{
+  background:#123841 !important;
+  border:1px solid rgba(124,243,255,.12) !important;
+  color:#8cb7be !important;
+  box-shadow:none !important;
+}
+body.kt-theme-dark.lessons-data-page .lesson-entry-button .lesson-module-button-action.compact-action,
+body.kt-theme-dark.lessons-data-page .lesson-entry-button .lesson-module-title,
+body.kt-theme-dark.lessons-data-page .lesson-entry-button .lesson-module-description,
+body.kt-theme-dark.lessons-data-page .lesson-entry-button .lesson-module-meta span,
+body.kt-theme-dark.lessons-data-page .lesson-entry-button .lesson-module-state{
+  text-shadow:none;
+}
+
+/* PDP Junior — v46 horizontal mobile sections */
+@media (max-width: 580px){
+  .dashboard-page .dashboard-hero{
+    gap:12px !important;
+    padding:14px 12px !important;
+  }
+  .dashboard-page .dashboard-hero h2{
+    font-size:clamp(1.55rem,7vw,1.9rem) !important;
+    line-height:1.12 !important;
+  }
+  .dashboard-page .hero-description{
+    margin-top:6px !important;
+    font-size:.72rem !important;
+    line-height:1.45 !important;
+  }
+  .dashboard-page .hero-info-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:8px !important;
+    max-width:none !important;
+    width:100% !important;
+    margin-top:12px !important;
+  }
+  .dashboard-page .hero-info-card{
+    display:flex;
+    flex-direction:row;
+    align-items:flex-start;
+    justify-content:flex-start;
+    min-width:0;
+    width:100%;
+    min-height:0;
+    padding:11px 10px;
+    gap:8px;
+    border-radius:14px;
+    position:relative;
+    background:rgba(0,18,22,.35) !important;
+    border:1px solid rgba(255,255,255,.22) !important;
+    backdrop-filter:none !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+  }
+  .dashboard-page .hero-info-icon{
+    flex:0 0 34px;
+    width:34px;
+    height:34px;
+    border-radius:10px;
+    background:rgba(25,207,221,.2) !important;
+    border-color:rgba(145,245,251,.3) !important;
+  }
+  .dashboard-page .hero-info-icon svg{
+    width:16px;
+    height:16px;
+  }
+  .dashboard-page .hero-info-copy{
+    display:flex;
+    flex-direction:column;
+    flex:1 1 auto;
+    width:auto;
+    min-width:0;
+    gap:3px;
+  }
+  .dashboard-page .hero-info-copy small{
+    font-size:.58rem !important;
+    font-weight:700;
+    line-height:1.3;
+    color:rgba(255,255,255,.82) !important;
+    white-space:normal;
+  }
+  .dashboard-page .hero-info-copy strong{
+    font-size:.74rem !important;
+    font-weight:800;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    line-height:1.25;
+    color:#fff !important;
+  }
+  .dashboard-page .hero-info-arrow{
+    position:static;
+    margin-left:auto;
+    margin-right:0;
+    top:auto;
+    right:auto;
+    align-self:center;
+    font-size:.72rem;
+    color:#b4f4f8;
+  }
+  .dashboard-page .last-attendance-card{
+    align-items:flex-start;
+    flex-wrap:wrap;
+    row-gap:7px;
+  }
+  .dashboard-page .last-attendance-card .hero-info-copy{
+    flex:1 1 calc(100% - 46px);
+  }
+  .dashboard-page .attendance-status{
+    margin:0 !important;
+    align-self:stretch;
+    flex:1 1 100%;
+    max-width:none !important;
+    overflow:visible !important;
+    text-overflow:unset !important;
+    white-space:normal !important;
+    text-align:center;
+    padding:6px 8px !important;
+    font-size:.56rem !important;
+    font-weight:800;
+    line-height:1.25;
+    color:rgba(255,255,255,.9) !important;
+    background:rgba(255,255,255,.12) !important;
+    border:1px solid rgba(255,255,255,.2) !important;
+  }
+  .dashboard-page .hero-actions{
+    display:grid !important;
+    grid-template-columns:1fr !important;
+    gap:8px !important;
+    align-items:stretch !important;
+    width:100% !important;
+    margin-top:12px !important;
+  }
+  .dashboard-page .hero-primary-action,
+  .dashboard-page .hero-secondary-action{
+    width:100% !important;
+    min-width:0;
+    min-height:40px !important;
+    justify-content:center;
+    text-align:center;
+    padding-left:8px;
+    padding-right:8px;
+    font-size:.65rem;
+    border-radius:10px;
+  }
+  .dashboard-page .profile-card-footer{
+    display:flex !important;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    padding:12px !important;
+  }
+  .dashboard-page .profile-footer-action{
+    width:auto !important;
+    flex:0 0 auto;
+    min-height:32px !important;
+    padding:0 9px !important;
+    font-size:.58rem !important;
+    white-space:nowrap;
+  }
+  .dashboard-page .hero-profile-card{
+    width:100% !important;
+    min-height:0;
+  }
+  .dashboard-page .hero-profile-image-only{
+    min-height:280px !important;
+  }
+  .dashboard-page .hero-avatar-shell,
+  .dashboard-page .hero-avatar-shell img{
+    width:100% !important;
+    height:100% !important;
+    min-height:280px;
+  }
+  .dashboard-page .profile-card-footer{
+    padding:10px 12px 12px !important;
+  }
+  .dashboard-page .profile-course-badge{
+    top:10px;
+    right:10px;
+    padding:6px 8px 6px 6px;
+    border-radius:11px;
+  }
+  .dashboard-page .profile-course-badge img{
+    width:22px;
+    height:22px;
+  }
+  .dashboard-page .profile-course-badge strong{
+    font-size:.65rem;
+  }
+
+  .dashboard-page .dashboard-kpis{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:10px !important;
+  }
+  .dashboard-page .dashboard-kpi{
+    min-height:150px;
+    padding:16px;
+  }
+  .dashboard-page .kpi-copy strong{
+    font-size:2rem;
+  }
+
+  .dashboard-page .dashboard-main-grid{
+    display:grid !important;
+    grid-template-columns:none !important;
+    grid-auto-flow:column;
+    grid-auto-columns:minmax(86vw,1fr);
+    overflow-x:auto;
+    gap:12px;
+    padding-bottom:4px;
+    scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .dashboard-page .dashboard-main-grid::-webkit-scrollbar{display:none;}
+  .dashboard-page .dashboard-main-grid > .dashboard-panel{
+    min-height:unset;
+    width:auto;
+    scroll-snap-align:start;
+  }
+  .dashboard-page .dashboard-main-grid .panel-heading p{max-width:none;}
+}
+
+@media (max-width: 420px){
+  .dashboard-page .hero-info-copy strong{font-size:.66rem;}
+  .dashboard-page .attendance-status{font-size:.46rem;}
+  .dashboard-page .dashboard-main-grid{grid-auto-columns:minmax(89vw,1fr);}
+  .dashboard-page .hero-profile-card{min-height:0;}
+  .dashboard-page .hero-profile-image-only,
+  .dashboard-page .hero-avatar-shell,
+  .dashboard-page .hero-avatar-shell img{min-height:260px !important;}
+}
+
+@media (max-width: 360px){
+  .dashboard-page .dashboard-kpis{grid-template-columns:1fr !important;}
+}

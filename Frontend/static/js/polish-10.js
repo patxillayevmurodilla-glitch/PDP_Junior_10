@@ -1,0 +1,15 @@
+(() => {
+  const publicPages=[['Bosh sahifa','index.html'],['Kurslar','index.html#courses'],['Biz haqimizda','about.html'],['Galereya','gallery.html'],['Oy qahramonlari','heroes.html'],['Aloqa','contact.html'],['IT mashq','practice.html'],['Kirish','login.html']];
+  const privatePages=[['Dashboard','dashboard.html'],['Darslar','lessons.html'],['Bilim markazi','bilim.html'],['Coinlarim','coin.html'],['Coin do‘koni','shop.html'],['Reyting','ranking.html'],['Profil','profile.html'],['To‘lov','payment.html']];
+  const status=document.createElement('div');status.id='pdp-network';status.setAttribute('role','status');status.hidden=true;document.body.append(status);
+  let timeout;function network(){clearTimeout(timeout);status.hidden=false;status.textContent=navigator.onLine?'Internet aloqasi tiklandi.':'Internet aloqasi uzildi. Aloqa tiklangach qayta urinib ko‘ring.';if(navigator.onLine)timeout=setTimeout(()=>status.hidden=true,2400);}
+  addEventListener('online',network);addEventListener('offline',network);if(!navigator.onLine)network();
+  const toolbar=document.querySelector('.tb-right,.nav-acts,.practice-top'); if(!toolbar||!window.HTMLDialogElement)return;
+  const button=document.createElement('button');button.type='button';button.className='pdp-quick-button';button.textContent='⌕  Qidirish';button.setAttribute('aria-label','Sahifalarni qidirish (Ctrl+K)');toolbar.prepend(button);
+  const dialog=document.createElement('dialog');dialog.className='pdp-quick-dialog';dialog.setAttribute('aria-labelledby','pdp-search-title');dialog.innerHTML='<header><h2 id="pdp-search-title">Tezkor qidiruv</h2><button type="button" aria-label="Yopish">✕</button></header><input type="search" aria-label="Sahifa nomi" placeholder="Sahifa nomini yozing…" autocomplete="off"><ul></ul><p hidden>Hech narsa topilmadi.</p>';document.body.append(dialog);
+  const input=dialog.querySelector('input'),list=dialog.querySelector('ul'),empty=dialog.querySelector('p');
+  const normalize=s=>s.toLowerCase().replace(/[ʻʼ‘’`]/g,"'");
+  function render(){const term=normalize(input.value.trim());const pages=[...publicPages,...privatePages].filter(([name,url])=>normalize(name+' '+url).includes(term));list.replaceChildren();pages.forEach(([name,url])=>{const li=document.createElement('li'),a=document.createElement('a');a.href=url;a.textContent=name;li.append(a);list.append(li);});empty.hidden=pages.length>0;}
+  function open(){if(dialog.open)return;input.value='';render();dialog.showModal();input.focus();}button.addEventListener('click',open);dialog.querySelector('button').onclick=()=>dialog.close();dialog.addEventListener('close',()=>button.focus());input.addEventListener('input',render);dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open();}if(dialog.open&&e.key==='ArrowDown'&&document.activeElement===input){e.preventDefault();list.querySelector('a')?.focus();}if(dialog.open&&e.key==='Enter'&&document.activeElement===input){e.preventDefault();list.querySelector('a')?.click();}});
+})();

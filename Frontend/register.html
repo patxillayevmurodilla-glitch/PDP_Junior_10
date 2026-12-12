@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="PDP Junior o‘quvchi hisobi qanday yaratiladi — qadamlar va kirish.">
+  <meta name="theme-color" content="#002930">
+  <title>Ro‘yxatdan o‘tish — PDP Junior</title>
+  <link rel="icon" href="static/img/pdp-junior-icon.png" type="image/png">
+  
+  
+  
+  <link rel="stylesheet" href="static/css/auth-flow.css?v=10">
+  <link rel="stylesheet" href="static/css/global-controls.css?v=10">
+  <link rel="stylesheet" href="static/css/mobile-fixes.css?v=10">
+<link rel="stylesheet" href="static/css/orbit.css?v=10">
+ <script src="static/js/orbit.js?v=10" defer></script>
+ <link rel="stylesheet" href="static/css/upgrade.css?v=10"><link rel="stylesheet" href="static/css/polish-10.css?v=10.3">
+<script src="static/js/polish-10.js?v=10" defer></script>
+</head>
+<body id="junior" data-page="register" class="auth-flow-body" data-auth-page="register">
+<script src="static/js/launch.js?v=10"></script>
+  <a class="auth-skip" href="#auth-content">Asosiy qismga o‘tish</a>
+
+  <main class="auth-main" id="auth-content">
+    <div class="auth-layout">
+      <aside class="orbit-auth"><a href="index.html"><img decoding="async" src="static/img/pdp-junior-logo-on-dark.png" alt="PDP Junior"></a><img decoding="async" class="orbit-art" src="static/img/orbit.webp" alt=""><h1>O‘rganing, sinab ko‘ring va coin yig‘ing!</h1><p>Har bir yangi to‘g‘ri javob uchun 1 coin.</p></aside><section class="auth-panel">
+        <div class="auth-card">
+          <div class="auth-entry-links">
+            <a class="auth-back-index" href="index.html" aria-label="Bosh sahifaga qaytish">← Bosh sahifaga qaytish</a>
+            <a class="auth-back-index auth-admin-link" href="https://2-31-61-139.sslip.io/admin/login/?next=/admin/">Admin →</a>
+          </div>
+          <h2>Ro‘yxatdan o‘tish</h2>
+          <p class="auth-card-lead">PDP Junior o‘quvchi hisobi filialda, o‘qishga yozilganingizda yaratiladi. Onlayn ro‘yxatdan o‘tish shart emas.</p>
+
+          <div class="auth-info-steps" role="list">
+            <div class="auth-info-step" role="listitem">
+              <span class="auth-info-step-num" aria-hidden="true">1</span>
+              <div><strong>Filialga murojaat qiling</strong><span>Yaqin filialni tanlab, farzandingizni kursga yozing.</span></div>
+            </div>
+            <div class="auth-info-step" role="listitem">
+              <span class="auth-info-step-num" aria-hidden="true">2</span>
+              <div><strong>Telefon raqam ro‘yxatga olinadi</strong><span>Hisob shu raqamga bog‘lanadi — parolni administrator beradi.</span></div>
+            </div>
+            <div class="auth-info-step" role="listitem">
+              <span class="auth-info-step-num" aria-hidden="true">3</span>
+              <div><strong>Portalga kiring</strong><span>Telefon raqam va parol bilan kirib, SMS kodni tasdiqlaysiz.</span></div>
+            </div>
+          </div>
+
+          <a class="auth-button" href="login.html">
+            <span class="auth-button-icon" aria-hidden="true">→</span>
+            <span>Kirish sahifasiga o‘tish</span>
+          </a>
+          <a class="auth-button auth-button-secondary" href="index.html#home">
+            <span class="auth-button-icon" aria-hidden="true">📞</span>
+            <span>Kursga yozilish uchun bog‘lanish</span>
+          </a>
+
+          <p class="auth-register-switch">Parolni unutdingizmi? <a class="auth-link" href="forgot_password.html">Tiklash</a></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="auth-page-footer">© <span id="auth-year"></span> PDP Junior</footer>
+  <script>
+    window.showToast = function (message) {
+      const alertBox = document.querySelector('[data-auth-alert]');
+      if (!alertBox) return;
+      const success = String(message).includes('✅');
+      alertBox.className = 'auth-alert is-visible ' + (success ? 'is-success' : 'is-error');
+      alertBox.textContent = message;
+      alertBox.focus();
+    };
+  </script>
+  <script src="static/js/config.js?v=10.2"></script>
+  <script src="static/js/portal-settings.js?v=10"></script>
+  <script src="static/js/auth-flow.js?v=10.2"></script>
+  <script src="static/js/global-controls.js?v=10"></script>
+</body>
+</html>

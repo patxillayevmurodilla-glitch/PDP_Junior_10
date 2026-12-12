@@ -1,0 +1,254 @@
+/* PDP Junior — v53 profile mobile grid refinements */
+
+@media (max-width: 760px){
+  /* Avatar chapda va kattaroq — matn o‘ngda */
+  .profile-hero-card{
+    display:grid !important;
+    grid-template-columns:auto minmax(0,1fr) !important;
+    grid-template-areas:
+      "avatar identity"
+      "stats stats"
+      "actions actions";
+    justify-items:stretch !important;
+    align-items:center !important;
+    text-align:left !important;
+    gap:14px 14px !important;
+    padding:18px 16px !important;
+  }
+  .profile-avatar-zone{
+    grid-area:avatar;
+    justify-self:start !important;
+    align-self:center;
+    margin:0 !important;
+    width:132px !important;
+    height:132px !important;
+  }
+  .profile-avatar-button{
+    width:132px !important;
+    height:132px !important;
+    padding:6px !important;
+  }
+  .profile-avatar-camera{
+    width:38px !important;
+    height:38px !important;
+    right:0 !important;
+    bottom:6px !important;
+    border-width:3px !important;
+    border-radius:13px !important;
+  }
+  .profile-avatar-camera svg{
+    width:17px !important;
+    height:17px !important;
+  }
+  .profile-identity-block{
+    grid-area:identity;
+    width:100% !important;
+    text-align:left !important;
+    min-width:0;
+    align-self:center !important;
+  }
+  .profile-eyebrow{
+    margin-bottom:5px !important;
+  }
+  .profile-display-name{
+    font-size:clamp(1.4rem,6vw,1.9rem) !important;
+  }
+  .profile-display-meta{
+    justify-content:flex-start !important;
+    margin-top:6px !important;
+    font-size:.78rem !important;
+  }
+
+  .profile-stat-list{
+    grid-area:stats;
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:10px !important;
+    width:100%;
+    margin-top:2px !important;
+    justify-content:stretch !important;
+  }
+  .profile-stat-chip{
+    min-width:0 !important;
+    width:100%;
+    padding:10px 10px !important;
+    border-radius:16px !important;
+    justify-content:flex-start;
+  }
+  .profile-stat-chip .profile-stat-icon{
+    width:34px;
+    height:34px;
+    border-radius:11px;
+    font-size:1rem;
+    flex:0 0 34px;
+  }
+  .profile-stat-chip small{
+    font-size:.58rem !important;
+  }
+  .profile-stat-chip strong{
+    font-size:.82rem !important;
+    line-height:1.15;
+  }
+
+  .profile-hero-actions{
+    grid-area:actions;
+    grid-column:1 / -1 !important;
+    width:100%;
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:10px !important;
+  }
+  .profile-action-button{
+    grid-template-columns:38px minmax(0,1fr) 12px !important;
+    gap:8px !important;
+    padding:10px 9px !important;
+    border-radius:17px !important;
+    align-items:center;
+  }
+  .profile-action-icon{
+    width:38px !important;
+    height:38px !important;
+    border-radius:12px !important;
+  }
+  .profile-action-icon svg{
+    width:18px;
+    height:18px;
+  }
+  .profile-action-chevron{
+    width:12px;
+    height:12px;
+  }
+  .profile-action-button strong{
+    font-size:.7rem !important;
+    line-height:1.2;
+  }
+  .profile-action-button small,
+  .profile-payment-action .profile-payment-hint{
+    font-size:.52rem !important;
+    line-height:1.25;
+  }
+  .profile-payment-action strong{
+    font-size:.88rem !important;
+  }
+
+  .profile-achievements-card .achieve-grid,
+  .achieve-grid{
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:8px !important;
+  }
+  .profile-achievements-card .achieve-item,
+  .achieve-item{
+    min-height:120px !important;
+    padding:10px 5px !important;
+    border-radius:16px !important;
+  }
+  .ai-icon{
+    width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    margin-bottom:5px !important;
+    font-size:1.35rem !important;
+    border-radius:13px !important;
+  }
+  .ai-subj{
+    font-size:.5rem !important;
+    line-height:1.2;
+    margin-bottom:3px !important;
+    text-align:center;
+  }
+  .ai-name{
+    font-size:.6rem !important;
+    line-height:1.25;
+    margin-bottom:5px !important;
+    text-align:center;
+    min-height:2.45em;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .ai-stars span{
+    font-size:.52rem !important;
+  }
+}
+
+@media (max-width: 420px){
+  .profile-hero-card{
+    padding:16px 12px !important;
+    gap:12px 12px !important;
+  }
+  .profile-avatar-zone,
+  .profile-avatar-button{
+    width:118px !important;
+    height:118px !important;
+  }
+  .profile-avatar-camera{
+    width:34px !important;
+    height:34px !important;
+  }
+  .profile-stat-list,
+  .profile-hero-actions{
+    gap:8px !important;
+  }
+  .profile-stat-chip{
+    padding:9px 8px !important;
+  }
+  .profile-stat-chip .profile-stat-icon{
+    width:30px;
+    height:30px;
+    font-size:.9rem;
+  }
+  .profile-stat-chip small{
+    font-size:.54rem !important;
+  }
+  .profile-stat-chip strong{
+    font-size:.76rem !important;
+  }
+  .profile-action-button{
+    padding:9px 8px !important;
+    grid-template-columns:34px minmax(0,1fr) 10px !important;
+    gap:6px !important;
+  }
+  .profile-action-icon{
+    width:34px !important;
+    height:34px !important;
+  }
+  .profile-action-button strong{
+    font-size:.66rem !important;
+  }
+  .profile-action-button small,
+  .profile-payment-action .profile-payment-hint{
+    font-size:.48rem !important;
+  }
+  .profile-payment-action strong{
+    font-size:.8rem !important;
+  }
+  .profile-achievements-card{
+    padding:14px 12px !important;
+  }
+  .profile-achievements-card .achieve-grid,
+  .achieve-grid{
+    gap:7px !important;
+  }
+  .profile-achievements-card .achieve-item,
+  .achieve-item{
+    min-height:112px !important;
+    padding:9px 4px !important;
+  }
+  .ai-icon{
+    width:38px;
+    height:38px;
+    font-size:1.15rem !important;
+  }
+  .ai-subj{
+    font-size:.46rem !important;
+  }
+  .ai-name{
+    font-size:.56rem !important;
+  }
+  .ai-stars span{
+    font-size:.48rem !important;
+  }
+}

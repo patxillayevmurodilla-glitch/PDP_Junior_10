@@ -1,0 +1,632 @@
+import io
+import json
+import tempfile
+from unittest.mock import MagicMock, patch
+
+from PIL import Image
+from django.contrib.auth import get_user_model
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.core.management import call_command
+from django.test import TestCase, override_settings
+from rest_framework.test import APIClient
+
+from app.models import Course, GalleryPost, Module, StudentMark
+from app.models.auth import StudentProfile
+from app.models.branch import Branch
+from app.models.coin import CoinOrder, CoinProduct
+from app.models.question import Lesson, Question
+from app.models.test import TestSession, TestSessionQuestion
+from app.services.portal.shop_service import cancel_order, purchase_product
+
+
+class FrontendDataIntegrationTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command("seed_frontend_data", verbosity=0)
+
+    def setUp(self):
+        self.client = APIClient()
+
+    def test_seeded_public_endpoints(self):
+        courses = self.client.get("/api/courses")
+        gallery = self.client.get("/api/gallery")
+        ranking = self.client.get("/api/ranking")
+
+        self.assertEqual(courses.status_code, 200)
+        self.assertEqual(len(courses.json()), 4)
+        self.assertEqual(len(gallery.json()["data"]["items"]), 7)
+        self.assertGreaterEqual(len(ranking.json()["data"]["students"]), 24)
+
+    def test_student_marks_and_curriculum_are_database_backed(self):
+        user = get_user_model().objects.get(phone_number="+998914530919")
+        self.client.force_authenticate(user=user)
+
+        marks = self.client.get("/api/student/marks")
+        modules = self.client.get("/api/student/modules")
+
+        self.assertEqual(marks.status_code, 200)
+        self.assertEqual(len(marks.json()["students"]), 9)
+        self.assertEqual(len(marks.json()["dates"]), 7)
+        self.assertEqual(len(modules.json()["data"]["modules"]), 12)
+        self.assertEqual(StudentMark.objects.count(), 63)
+
+    def test_seed_command_is_idempotent(self):
+        before = (
+            Course.objects.count(),
+            Module.objects.count(),
+            GalleryPost.objects.count(),
+            StudentMark.objects.count(),
+        )
+        call_command("seed_frontend_data", verbosity=0)
+        after = (
+            Course.objects.count(),
+            Module.objects.count(),
+            GalleryPost.objects.count(),
+            StudentMark.objects.count(),
+        )
+        self.assertEqual(after, before)
+
+
+class StudentTestRewardTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.course = Course.objects.create(name="Python")
+        cls.module = Module.objects.create(
+            course=cls.course,
+            name="Python asoslari",
+            order=1,
+        )
+        cls.lesson = Lesson.objects.create(
+            course=cls.course,
+            module=cls.module,
+            name="O‘zgaruvchilar",
+            order=1,
+        )
+        cls.questions = [
+            Question.objects.create(
+                lesson=cls.lesson,
+                text={
+                    "uz": f"{number}-savol",
+                    "ru": f"{number}-вопрос",
+                    "en": f"Question {number}",
+                },
+                options={
+                    "A": {"uz": "To‘g‘ri", "ru": "Верно", "en": "Correct"},
+                    "B": {"uz": "Xato", "ru": "Неверно", "en": "Wrong"},
+                },
+                correct_option="A",
+            )
+            for number in range(1, 3)
+        ]
+        cls.second_module = Module.objects.create(
+            course=cls.course,
+            name="Shart operatorlari",
+            order=2,
+        )
+        cls.second_lesson = Lesson.objects.create(
+            course=cls.course,
+            module=cls.second_module,
+            name="If va else",
+            order=1,
+        )
+        cls.second_question = Question.objects.create(
+            lesson=cls.second_lesson,
+            text={
+                "uz": "Shart operatori qaysi?",
+                "ru": "Какой оператор условный?",
+                "en": "Which operator is conditional?",
+            },
+            options={
+                "A": {"uz": "if", "ru": "if", "en": "if"},
+                "B": {"uz": "for", "ru": "for", "en": "for"},
+            },
+            correct_option="A",
+        )
+        cls.user = get_user_model().objects.create_user(
+            phone_number="+998901112233",
+            password="test-password",
+            role="student",
+            first_name="Test",
+            last_name="Student",
+        )
+        cls.profile = StudentProfile.objects.create(
+            user=cls.user,
+            course=cls.course,
+            group_name="P-1",
+        )
+
+    def setUp(self):
+        self.client = APIClient()
+        self.client.force_authenticate(user=self.user)
+        self.session = TestSession.objects.create(
+            student=self.user,
+            lesson=self.lesson,
+            total_questions=2,
+            duration_minutes=3,
+        )
+        TestSessionQuestion.objects.bulk_create(
+            [
+                TestSessionQuestion(
+                    session=self.session,
+                    question=question,
+                    order=order,
+                )
+                for order, question in enumerate(self.questions, start=1)
+            ]
+        )
+
+    def submit_answer(self, question, selected_option):
+        return self.client.post(
+            f"/api/student/tests/during/{self.session.session_id}/answer/",
+            {
+                "question_id": question.pk,
+                "selected_option": selected_option,
+            },
+            format="json",
+        )
+
+    def test_correct_answer_awards_one_score_and_one_coin_once(self):
+        first = self.submit_answer(self.questions[0], "A")
+        self.assertEqual(first.status_code, 200)
+
+        self.profile.refresh_from_db()
+        self.assertEqual(self.profile.local_test_score, 1)
+        self.assertEqual(self.profile.test_coin, 1)
+        self.assertEqual(self.profile.total_score, 1)
+        self.assertEqual(self.profile.total_coin, 1)
+
+        repeated = self.submit_answer(self.questions[0], "A")
+        self.assertEqual(repeated.status_code, 200)
+
+        self.profile.refresh_from_db()
+        self.assertEqual(self.profile.local_test_score, 1)
+        self.assertEqual(self.profile.test_coin, 1)
+
+    def test_answer_cannot_be_changed_after_first_submission(self):
+        """Regressiya: ilgari javobni o'zgartirib, to'g'ri javobni bilib olish mumkin edi."""
+        wrong = self.submit_answer(self.questions[0], "B")
+        self.assertEqual(wrong.status_code, 200)
+        self.assertFalse(wrong.json()["data"]["is_correct"])
+        self.assertEqual(wrong.json()["data"]["correct_option"], "A")
+
+        # To'g'ri javobni bilib, qayta yuborish — hech narsa o'zgarmaydi.
+        retry = self.submit_answer(self.questions[0], "A")
+        self.assertEqual(retry.status_code, 200)
+        data = retry.json()["data"]
+        self.assertTrue(data["already_answered"])
+        self.assertEqual(data["selected_option"], "B")
+        self.assertFalse(data["is_correct"])
+
+        self.profile.refresh_from_db()
+        self.assertEqual(self.profile.local_test_score, 0)
+        self.assertEqual(self.profile.test_coin, 0)
+        self.session.refresh_from_db()
+        self.assertEqual(self.session.answered_count, 1)
+
+    def test_correct_answer_is_not_revoked_by_resubmission(self):
+        self.submit_answer(self.questions[0], "A")
+        changed = self.submit_answer(self.questions[0], "B")
+        self.assertEqual(changed.status_code, 200)
+        self.assertTrue(changed.json()["data"]["already_answered"])
+
+        self.profile.refresh_from_db()
+        self.assertEqual(self.profile.local_test_score, 1)
+        self.assertEqual(self.profile.test_coin, 1)
+
+    def test_question_list_hides_correct_answer_and_checks_course(self):
+        own_lesson = self.client.get(
+            f"/api/student/lessons/{self.lesson.pk}/questions"
+        )
+        self.assertEqual(own_lesson.status_code, 200)
+        question_data = own_lesson.json()["data"]["questions"][0]
+        self.assertNotIn("correct_index", question_data)
+        self.assertNotIn("correctIndex", question_data)
+
+        other_course = Course.objects.create(name="Frontend")
+        other_module = Module.objects.create(
+            course=other_course,
+            name="Frontend asoslari",
+            order=1,
+        )
+        other_lesson = Lesson.objects.create(
+            course=other_course,
+            module=other_module,
+            name="HTML",
+            order=1,
+        )
+        forbidden = self.client.get(
+            f"/api/student/lessons/{other_lesson.pk}/questions"
+        )
+        self.assertEqual(forbidden.status_code, 404)
+
+    def test_only_first_module_is_available_before_completion(self):
+        response = self.client.get("/api/student/tests/lessons")
+        self.assertEqual(response.status_code, 200)
+
+        module_ids = [
+            module["id"]
+            for module in response.json()["data"]["modules"]
+        ]
+        self.assertEqual(module_ids, [self.module.pk])
+
+        locked_start = self.client.post(
+            "/api/student/tests/start/",
+            {
+                "module_id": self.second_module.pk,
+                "lesson_id": self.second_lesson.pk,
+            },
+            format="json",
+        )
+        self.assertEqual(locked_start.status_code, 400)
+        self.assertIn("module_id", locked_start.json())
+
+    def test_second_module_unlocks_after_first_module_is_fully_answered(self):
+        self.submit_answer(self.questions[0], "A")
+        finished = self.submit_answer(self.questions[1], "B")
+        self.assertEqual(finished.status_code, 200)
+        self.assertTrue(finished.json()["data"]["finished"])
+
+        response = self.client.get("/api/student/tests/lessons")
+        self.assertEqual(response.status_code, 200)
+        module_ids = [
+            module["id"]
+            for module in response.json()["data"]["modules"]
+        ]
+        self.assertEqual(
+            module_ids,
+            [self.module.pk, self.second_module.pk],
+        )
+
+        unlocked_start = self.client.post(
+            "/api/student/tests/start/",
+            {
+                "module_id": self.second_module.pk,
+                "lesson_id": self.second_lesson.pk,
+            },
+            format="json",
+        )
+        self.assertEqual(unlocked_start.status_code, 201)
+
+
+class ShopPurchaseTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        course = Course.objects.create(name="Python")
+        branch = Branch.objects.create(
+            name="Chilonzor",
+            address="Toshkent",
+            phone="+998901234567",
+            map_url="https://maps.example.com/chilonzor",
+        )
+        user = get_user_model().objects.create_user(
+            phone_number="+998909998877",
+            role="student",
+            first_name="Ali",
+            last_name="Valiyev",
+        )
+        cls.profile = StudentProfile.objects.create(
+            user=user,
+            course=course,
+            branch=branch,
+            group_name="P-10",
+            api_coin=5,
+            test_coin=10,
+        )
+        cls.product = CoinProduct.objects.create(
+            name="PDP futbolka",
+            description="Test mahsuloti",
+            price=12,
+            stock=1,
+        )
+
+    @override_settings(TELEGRAM_BOT_TOKEN="")
+    def test_purchase_deducts_balance_and_saves_order_snapshot(self):
+        with self.captureOnCommitCallbacks(execute=True):
+            order, error = purchase_product(
+                profile=self.profile,
+                product_id=self.product.pk,
+            )
+
+        self.assertIsNone(error)
+        self.profile.refresh_from_db()
+        self.product.refresh_from_db()
+        order.refresh_from_db()
+
+        # Xarid endi api_coin/test_coin dan yechmaydi — u PDP boshqaradigan
+        # maydon va keyingi sinxronizatsiyada qayta yozilardi. Sarflangan
+        # miqdor alohida spent_coin da yig'iladi.
+        self.assertEqual(self.profile.test_coin, 10)
+        self.assertEqual(self.profile.api_coin, 5)
+        self.assertEqual(self.profile.spent_coin, 12)
+        self.assertEqual(self.profile.total_coin, 3)
+        self.assertEqual(self.product.stock, 0)
+        self.assertEqual(order.status, CoinOrder.StatusChoices.PENDING)
+        self.assertEqual(order.student_name, "Ali Valiyev")
+        self.assertEqual(order.branch_name, "Chilonzor")
+        self.assertEqual(order.course_name, "Python")
+        self.assertEqual(order.group_name, "P-10")
+        self.assertEqual(order.balance_before, 15)
+        self.assertEqual(order.balance_after, 3)
+        self.assertIn("TELEGRAM_BOT_TOKEN", order.telegram_error)
+
+    @override_settings(TELEGRAM_BOT_TOKEN="")
+    def test_pdp_sync_does_not_refund_a_purchase(self):
+        """Regressiya: ilgari xarid keyingi dashboard sinxronida bekor bo'lardi."""
+        from app.services.student.student_dashboard_service import sync_student_dashboard_data
+
+        with self.captureOnCommitCallbacks(execute=True):
+            purchase_product(profile=self.profile, product_id=self.product.pk)
+
+        self.profile.refresh_from_db()
+        self.assertEqual(self.profile.total_coin, 3)
+
+        # PDP xuddi o'sha activeCoin qiymatini qaytaradi (xaridni bilmaydi).
+        sync_student_dashboard_data(
+            student_profile=self.profile,
+            external_payload={"data": {"activeCoin": 5, "group": "P-10", "student": {}, "lesson": {}}},
+        )
+        self.profile.refresh_from_db()
+
+        self.assertEqual(self.profile.api_coin, 5)
+        self.assertEqual(self.profile.spent_coin, 12)
+        self.assertEqual(self.profile.total_coin, 3, "Sinxronizatsiya coin'ni qaytarib bermasligi kerak")
+
+    def test_failed_purchase_does_not_change_balance_or_stock(self):
+        expensive = CoinProduct.objects.create(
+            name="Noutbuk",
+            description="Qimmat mahsulot",
+            price=1000,
+            stock=1,
+        )
+        order, error = purchase_product(
+            profile=self.profile,
+            product_id=expensive.pk,
+        )
+
+        self.profile.refresh_from_db()
+        expensive.refresh_from_db()
+        self.assertIsNone(order)
+        self.assertEqual(error, "Coin yetarli emas.")
+        self.assertEqual(self.profile.total_coin, 15)
+        self.assertEqual(expensive.stock, 1)
+
+    @override_settings(
+        TELEGRAM_BOT_TOKEN="test-bot-token",
+        TELEGRAM_SHOP_CHAT_ID="-5326868544",
+    )
+    @patch("app.services.portal.shop_notification_service.request.urlopen")
+    def test_purchase_sends_telegram_message_to_admin_group(self, mocked_urlopen):
+        response = MagicMock()
+        response.read.return_value = b'{"ok": true}'
+        mocked_urlopen.return_value.__enter__.return_value = response
+
+        with self.captureOnCommitCallbacks(execute=True):
+            order, error = purchase_product(
+                profile=self.profile,
+                product_id=self.product.pk,
+            )
+
+        self.assertIsNone(error)
+        sent_request = mocked_urlopen.call_args.args[0]
+        payload = json.loads(sent_request.data.decode("utf-8"))
+        self.assertEqual(payload["chat_id"], "-5326868544")
+        self.assertIn("Ali Valiyev", payload["text"])
+        self.assertIn("Chilonzor", payload["text"])
+        self.assertIn("PDP futbolka", payload["text"])
+
+        order.refresh_from_db()
+        self.assertIsNotNone(order.telegram_sent_at)
+        self.assertEqual(order.telegram_error, "")
+
+
+class ProfileImageUpdateTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        course = Course.objects.create(name="Python")
+        cls.user = get_user_model().objects.create_user(
+            phone_number="+998907776655",
+            role="student",
+            first_name="Rasm",
+            last_name="Test",
+        )
+        cls.profile = StudentProfile.objects.create(
+            user=cls.user,
+            course=course,
+            group_name="P-20",
+            avatar_url="static/img/avatars/old.webp",
+        )
+
+    def test_uploaded_photo_replaces_legacy_avatar_url(self):
+        image_buffer = io.BytesIO()
+        Image.new("RGB", (2, 2), color="cyan").save(image_buffer, format="PNG")
+        uploaded_image = SimpleUploadedFile(
+            "profile.png",
+            image_buffer.getvalue(),
+            content_type="image/png",
+        )
+        client = APIClient()
+        client.force_authenticate(user=self.user)
+
+        with tempfile.TemporaryDirectory() as media_root:
+            with override_settings(MEDIA_ROOT=media_root):
+                response = client.patch(
+                    "/api/student/profile/image/",
+                    {"image": uploaded_image},
+                    format="multipart",
+                )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("/media/users/profile", response.json()["data"]["image"])
+
+        self.profile.refresh_from_db()
+        self.user.refresh_from_db()
+        self.assertEqual(self.profile.avatar_url, "")
+        self.assertTrue(self.user.photo.name.startswith("users/profile"))
+
+
+class ShopOrderCancelTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        user = get_user_model().objects.create_user(
+            phone_number="+998909998866",
+            role="student",
+        )
+        cls.profile = StudentProfile.objects.create(user=user, test_coin=20)
+        cls.product = CoinProduct.objects.create(
+            name="Daftar", description="Test", price=8, stock=3,
+        )
+
+    @override_settings(TELEGRAM_BOT_TOKEN="", CELERY_ENABLED=False)
+    def test_cancel_refunds_coin_and_stock_once(self):
+        with self.captureOnCommitCallbacks(execute=True):
+            order, error = purchase_product(profile=self.profile, product_id=self.product.pk)
+        self.assertIsNone(error)
+        self.profile.refresh_from_db()
+        self.assertEqual(self.profile.total_coin, 12)
+
+        cancelled, error = cancel_order(order_id=order.pk)
+        self.assertIsNone(error)
+        self.assertEqual(cancelled.status, CoinOrder.StatusChoices.CANCELLED)
+        self.profile.refresh_from_db()
+        self.product.refresh_from_db()
+        self.assertEqual(self.profile.spent_coin, 0)
+        self.assertEqual(self.profile.total_coin, 20)
+        self.assertEqual(self.product.stock, 3)
+
+        # Ikkinchi marta bekor qilish coin'ni qayta qaytarmaydi.
+        _, error = cancel_order(order_id=order.pk)
+        self.assertIsNotNone(error)
+        self.profile.refresh_from_db()
+        self.product.refresh_from_db()
+        self.assertEqual(self.profile.total_coin, 20)
+        self.assertEqual(self.product.stock, 3)
+
+
+class SecurityHardeningTests(TestCase):
+    def test_pdp_token_is_encrypted_at_rest(self):
+        from django.db import connection
+
+        user = get_user_model().objects.create_user(phone_number="+998909998855", role="student")
+        profile = StudentProfile.objects.create(user=user, pdp_access_token="Bearer secret-token")
+
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SELECT pdp_access_token FROM student_profiles WHERE id = %s",
+                [profile.pk.hex if connection.vendor == "sqlite" else profile.pk],
+            )
+            raw = cursor.fetchone()[0]
+        self.assertTrue(raw.startswith("enc:"))
+        self.assertNotIn("secret-token", raw)
+
+        profile.refresh_from_db()
+        self.assertEqual(profile.pdp_access_token, "Bearer secret-token")
+
+    def test_legacy_plaintext_token_is_still_readable(self):
+        from app.utils.encrypted_fields import decrypt_value
+
+        self.assertEqual(decrypt_value("Bearer old"), "Bearer old")
+        self.assertIsNone(decrypt_value("enc:not-a-valid-token"))
+
+    def test_logout_blacklists_refresh_token_without_access_token(self):
+        from rest_framework_simplejwt.tokens import RefreshToken
+
+        user = get_user_model().objects.create_user(phone_number="+998909998844", role="student")
+        refresh = RefreshToken.for_user(user)
+        client = APIClient()
+        response = client.post("/auth/logout", {"refresh_token": str(refresh)}, format="json")
+        self.assertEqual(response.status_code, 200)
+
+        reuse = client.post("/api/token/refresh/", {"refresh": str(refresh)}, format="json")
+        self.assertEqual(reuse.status_code, 401)
+
+    @override_settings(ADMIN_LOGIN_MAX_ATTEMPTS=3, ADMIN_LOGIN_LOCKOUT_SECONDS=60)
+    def test_admin_login_is_rate_limited(self):
+        from django.core.cache import cache
+
+        cache.clear()
+        statuses = [
+            self.client.post(
+                "/admin/login/", {"username": "+998900000000", "password": "wrong"}
+            ).status_code
+            for _ in range(4)
+        ]
+        self.assertEqual(statuses[:3], [200, 200, 200])
+        self.assertEqual(statuses[3], 429)
+        cache.clear()
+
+    def test_sms_code_must_be_digits(self):
+        response = APIClient().post(
+            "/auth/forgot-password/verify",
+            {"sms_code_id": "abc", "sms_code": "12ab56", "phone_number": "+998901234567"},
+            format="json",
+        )
+        self.assertEqual(response.status_code, 400)
+
+
+
+class LeadFormTests(TestCase):
+    """Regressiya: saytdagi ariza formalari hech narsa yubormasdi."""
+
+    def setUp(self):
+        from django.core.cache import cache
+
+        cache.clear()
+        self.client = APIClient()
+
+    @override_settings(TELEGRAM_BOT_TOKEN="", CELERY_ENABLED=False)
+    def test_application_is_saved_with_normalized_phone(self):
+        from app.models import Lead
+
+        with self.captureOnCommitCallbacks(execute=True):
+            response = self.client.post(
+                "/api/leads",
+                {"name": " Ali ", "phone": "+998 90 123-45-67", "course": "Python"},
+                format="json",
+            )
+        self.assertEqual(response.status_code, 201)
+        lead = Lead.objects.get()
+        self.assertEqual(lead.name, "Ali")
+        self.assertEqual(lead.phone, "+998901234567")
+        self.assertEqual(lead.source, Lead.SourceChoices.APPLICATION)
+        self.assertEqual(lead.status, Lead.StatusChoices.NEW)
+        self.assertIn("sozlanmagan", lead.telegram_error)
+
+    def test_invalid_phone_is_rejected(self):
+        response = self.client.post("/api/leads", {"name": "Ali", "phone": "12345"}, format="json")
+        self.assertEqual(response.status_code, 400)
+
+    def test_contact_message_requires_text(self):
+        response = self.client.post(
+            "/api/leads",
+            {"name": "Ali", "phone": "901234567", "source": "contact"},
+            format="json",
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_honeypot_is_not_saved(self):
+        from app.models import Lead
+
+        response = self.client.post(
+            "/api/leads",
+            {"name": "Bot", "phone": "901234567", "website": "http://spam"},
+            format="json",
+        )
+        self.assertEqual(response.status_code, 201)
+        self.assertFalse(Lead.objects.exists())
+
+    @override_settings(TELEGRAM_BOT_TOKEN="token", TELEGRAM_LEADS_CHAT_ID="-100", CELERY_ENABLED=False)
+    @patch("app.services.portal.lead_service.request.urlopen")
+    def test_lead_is_sent_to_telegram(self, mocked_urlopen):
+        from app.models import Lead
+
+        mocked_urlopen.return_value.__enter__.return_value.read.return_value = b'{"ok": true}'
+        with self.captureOnCommitCallbacks(execute=True):
+            self.client.post(
+                "/api/leads",
+                {"name": "Ali <b>", "phone": "901234567", "source": "contact", "message": "Salom"},
+                format="json",
+            )
+        lead = Lead.objects.get()
+        self.assertIsNotNone(lead.telegram_sent_at)
+        sent = json.loads(mocked_urlopen.call_args[0][0].data.decode())
+        self.assertIn("Ali &lt;b&gt;", sent["text"])

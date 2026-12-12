@@ -1,0 +1,176 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static log admin_stats %}
+
+{% block bodyclass %}{{ block.super }} dashboard pdp-dashboard{% endblock %}
+{% block breadcrumbs %}{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+{# Bu yerda ilgari butun `.pdp-index-heading` va `.pdp-db-tools`        #}
+{# komponenti `!important` bilan qayta yozilgan edi ("Inline so cached  #}
+{# CSS cannot break this heading row"). Natijada komponent IKKI joyda   #}
+{# ta'riflanib qoldi va ular bir-biridan uzoqlashdi: inline nusxada     #}
+{# tungi rejim varianti yo'q edi, shuning uchun "Import" tugmasi qora   #}
+{# fonda oq matn bilan oq fonda chiqib, ko'rinmay qolgandi (1.09:1).    #}
+{# Endi yagona manba — pdp_admin.css. Kesh muammosi CSS havolasidagi    #}
+{# `?v=` parametri bilan hal qilinadi.                                   #}
+{% endblock %}
+
+{% block content_title %}{% endblock %}
+
+{% block content %}
+<div id="content-main" class="pdp-dashboard-v2">
+    <div class="pdp-index-heading">
+        <h1 class="pdp-index-heading__title">{{ title|default:"Boshqaruv markazi" }}</h1>
+        <div class="pdp-db-tools">
+            <a class="pdp-db-tools__btn pdp-db-tools__btn--export" href="{% url 'admin:pdp_db_export' %}?preset=full">
+                <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <path d="m7 10 5 5 5-5"/>
+                    <path d="M12 15V3"/>
+                </svg>
+                <span>Export</span>
+            </a>
+            <a class="pdp-db-tools__btn pdp-db-tools__btn--import" href="{% url 'admin:pdp_db_import' %}">
+                <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <path d="m17 8-5-5-5 5"/>
+                    <path d="M12 3v12"/>
+                </svg>
+                <span>Import</span>
+            </a>
+        </div>
+    </div>
+
+    <section class="pdp-dashboard-welcome">
+        <div class="pdp-dashboard-welcome__glow"></div>
+        <div class="pdp-dashboard-welcome__copy">
+            <span class="pdp-dashboard-welcome__eyebrow">
+                <i></i> PDP Junior boshqaruv markazi
+            </span>
+            <h1>Xush kelibsiz, <span>{{ request.user.full_name|default:request.user.phone_number }}</span></h1>
+            <p>Ta’lim jarayoni, o‘quvchilar va kontentni yagona professional panel orqali boshqaring.</p>
+            <div class="pdp-dashboard-welcome__actions">
+                <a href="{% url 'admin:app_user_changelist' %}">Foydalanuvchilar <span>→</span></a>
+                <a href="{% url 'admin:app_monthhero_changelist' %}">Oy qahramonlari <span>→</span></a>
+            </div>
+        </div>
+        <div class="pdp-dashboard-welcome__meta">
+            <div class="pdp-dashboard-date">
+                <span>{% now "d" %}</span>
+                <div><strong>{% now "F" %}</strong><small>{% now "Y" %} yil</small></div>
+            </div>
+            <div class="pdp-dashboard-rocket" aria-hidden="true">
+                <span class="pdp-dashboard-rocket__orbit"></span>
+                <img src="{% static 'app/admin/img/hero-rocket.svg' %}" alt="">
+            </div>
+        </div>
+    </section>
+
+    {% dashboard_summary as summary %}
+    {% if summary %}
+    <section class="pdp-kpi-row" aria-label="Asosiy ko‘rsatkichlar">
+        {% for card in summary %}
+            <a class="pdp-kpi pdp-kpi--{{ card.tone }}" href="{{ card.url }}">
+                <span class="pdp-kpi__label">{{ card.label }}</span>
+                <strong class="pdp-kpi__value">{{ card.value|default_if_none:"—" }}</strong>
+                {% if card.hint %}<small class="pdp-kpi__hint">{{ card.hint }}</small>{% endif %}
+            </a>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    <div class="pdp-dashboard-layout">
+        <main class="pdp-dashboard-modules">
+            <div class="pdp-dashboard-heading">
+                <div>
+                    <span class="pdp-eyebrow">Boshqaruv</span>
+                    <h2>Asosiy bo‘limlar</h2>
+                    <p>Kerakli bo‘limni tanlab ma’lumotlarni boshqaring</p>
+                </div>
+                <span class="pdp-dashboard-heading__badge">Barcha modullar</span>
+            </div>
+
+            {% model_counts as counts %}
+            <div class="pdp-dashboard-card-grid">
+                {% for app in app_list %}
+                    {% for model in app.models %}
+                    {% with model_key=app.app_label|add:"."|add:model.object_name|lower %}
+                        <article class="pdp-dashboard-card pdp-dashboard-card--{{ model.object_name|lower }}">
+                            {% if model.admin_url %}
+                                <a class="pdp-dashboard-card__main" href="{{ model.admin_url }}">
+                            {% else %}
+                                <div class="pdp-dashboard-card__main">
+                            {% endif %}
+                                <span class="pdp-dashboard-card__icon">
+                                    {% if model.object_name == "MonthHero" %}★
+                                    {% elif model.object_name == "Lesson" %}≡
+                                    {% elif model.object_name == "Branch" %}⌂
+                                    {% elif model.object_name == "CoinProduct" %}◆
+                                    {% elif model.object_name == "StudentPaymentHistory" %}▣
+                                    {% elif model.object_name == "GalleryPost" or model.object_name == "Portfolio" %}▧
+                                    {% elif model.object_name == "User" or model.object_name == "StudentProfile" or model.object_name == "Mentor" %}♙
+                                    {% else %}◇{% endif %}
+                                </span>
+                                <span class="pdp-dashboard-card__copy">
+                                    <small>{{ model_key|category_for }}</small>
+                                    <strong>{{ model.name }}</strong>
+                                    <span>{{ counts|count_for:model_key|default:"Ma’lumotlarni ko‘rish" }}</span>
+                                </span>
+                                <span class="pdp-dashboard-card__arrow">→</span>
+                            {% if model.admin_url %}</a>{% else %}</div>{% endif %}
+                            <footer class="pdp-dashboard-card__footer">
+                                {% if model.add_url %}
+                                    <a href="{{ model.add_url }}"><span>+</span> Yangi qo‘shish</a>
+                                {% endif %}
+                                {% if model.admin_url %}
+                                    <a href="{{ model.admin_url }}">Ro‘yxatni ochish</a>
+                                {% endif %}
+                            </footer>
+                        </article>
+                    {% endwith %}
+                    {% endfor %}
+                {% empty %}
+                    <div class="pdp-dashboard-empty">Siz uchun mavjud bo‘limlar topilmadi.</div>
+                {% endfor %}
+            </div>
+        </main>
+
+        <aside class="pdp-dashboard-activity">
+            <div class="pdp-dashboard-heading pdp-dashboard-heading--activity">
+                <div>
+                    <span class="pdp-eyebrow">Faoliyat</span>
+                    <h2>So‘nggi harakatlar</h2>
+                </div>
+                <span class="pdp-dashboard-live"><i></i> Live</span>
+            </div>
+            {% get_admin_log 7 as admin_log for_user user %}
+            {% if not admin_log %}
+                <div class="pdp-dashboard-empty">Hozircha harakatlar mavjud emas.</div>
+            {% else %}
+                <ol class="pdp-dashboard-timeline">
+                    {% for entry in admin_log %}
+                        <li>
+                            <span class="pdp-dashboard-timeline__dot {% if entry.is_addition %}is-add{% elif entry.is_deletion %}is-delete{% else %}is-change{% endif %}">
+                                {% if entry.is_addition %}+{% elif entry.is_deletion %}−{% else %}✓{% endif %}
+                            </span>
+                            <div>
+                                {% if entry.is_deletion or not entry.get_admin_url %}
+                                    <strong>{{ entry.object_repr }}</strong>
+                                {% else %}
+                                    <a href="{{ entry.get_admin_url }}">{{ entry.object_repr }}</a>
+                                {% endif %}
+                                <span>
+                                    {% if entry.content_type %}{{ entry.content_type.name|capfirst }}{% else %}Admin{% endif %}
+                                </span>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ol>
+            {% endif %}
+        </aside>
+    </div>
+</div>
+{% endblock %}
+
+{% block sidebar %}{% endblock %}

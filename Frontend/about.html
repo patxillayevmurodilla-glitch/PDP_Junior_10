@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html lang="uz">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Biz haqimizda — PDP JUNIOR</title>
+
+<link href="static/css/main.css?v=10" rel="stylesheet"/>
+<meta content="PDP Junior akademiyasi, ta’lim metodikasi va bolalar uchun IT muhiti haqida." name="description"/><meta content="#002930" name="theme-color"/><link href="static/img/pdp-junior-icon.png" rel="icon" type="image/png"/><link href="static/css/refinements.css?v=10" rel="stylesheet"/><link href="static/css/global-controls.css?v=10" rel="stylesheet"/><link href="static/css/mobile-fixes.css?v=10" rel="stylesheet"/><link href="static/css/about-professional.css?v=10" rel="stylesheet"/><link href="static/css/about-responsive-dark.css?v=10" rel="stylesheet"/><link rel="stylesheet" href="static/css/orbit.css?v=10">
+ <script src="static/js/orbit.js?v=10" defer></script>
+ <link rel="stylesheet" href="static/css/upgrade.css?v=10"><link rel="stylesheet" href="static/css/polish-10.css?v=10.3">
+<script src="static/js/polish-10.js?v=10" defer></script>
+</head>
+<body id="junior" data-page="about" class="about-page">
+<script src="static/js/launch.js?v=10"></script><a class="skip-link" href="#main-content">Asosiy tarkibga o‘tish</a>
+<div class="toast" id="toast"></div>
+<!-- MOBILE NAV -->
+<div aria-hidden="true" aria-label="Mobil menyu" class="mnav" id="mnav" role="navigation"><button aria-label="Menyuni yopish" class="mnav-close" onclick="closemob()" type="button">×</button>
+<a href="index.html" onclick="closemob()">🏠 Bosh sahifa</a>
+<a aria-current="page" href="about.html" onclick="closemob()">ℹ️ Biz haqimizda</a>
+<a href="heroes.html" onclick="closemob()">🏆 Oy qahramonlari</a>
+<a href="gallery.html" onclick="closemob()">🖼️ Galereya</a>
+<a href="contact.html" onclick="closemob()">📞 Aloqa</a>
+<button class="btn btn-f" onclick="openAriza();closemob()" style="margin-top:10px" type="button">📝 Ariza qoldirish</button>
+</div>
+<!-- NAV -->
+<nav>
+<a class="logo" href="index.html">
+<img decoding="async" alt="PDP Junior logotipi" class="logo-img" src="static/img/pdp-junior-logo.png"/>
+<div class="logo-text">
+<strong>PDP Junior</strong>
+<span>Academy</span>
+</div>
+</a>
+<div class="nav-links">
+<a href="index.html">Bosh sahifa</a>
+<a aria-current="page" class="active" href="about.html">Biz haqimizda</a>
+<a href="heroes.html">Oy qahramonlari</a>
+<a href="gallery.html">Galereya</a>
+<a href="contact.html">Aloqa</a>
+</div>
+<div class="nav-acts">
+<a class="btn btn-o" href="login.html" style="text-decoration:none">Kirish</a>
+<button aria-controls="mnav" aria-expanded="false" aria-label="Menyuni ochish" class="burger" onclick="togglemob()" type="button"><span></span><span></span><span></span></button>
+</div>
+</nav><main class="public-main" id="main-content">
+<section id="about">
+<div class="about-showcase-wrap">
+<div class="about-team-hero">
+<h1 class="stitle">PDP Junior <span>jamoasi</span></h1>
+<p class="about-team-lead">PDP Junior bolalar va o‘smirlarda texnologiyaga qiziqishni uyg‘otadi, kreativ fikrlashni rivojlantiradi va amaliy loyihalar orqali ularni kelajak kasblariga tayyorlaydi.</p>
+<figure class="about-team-photo">
+<img alt="PDP Junior jamoasi" decoding="async" fetchpriority="high" src="static/img/about/pdp-junior-team.webp" width="1000" height="1333"/>
+</figure>
+<div class="about-team-highlights" aria-label="PDP Junior jamoasi afzalliklari">
+<article class="about-team-highlight-card">
+<div class="about-team-highlight-icon">🎓</div>
+<div>
+<strong>5,000+ bitiruvchi</strong>
+<p>Yosh o‘quvchilar orasida katta ishonch qozongan va natija bergan ta’lim muhiti.</p>
+</div>
+</article>
+<article class="about-team-highlight-card">
+<div class="about-team-highlight-icon">🚀</div>
+<div>
+<strong>Amaliy va qiziqarli ta’lim</strong>
+<p>Scratch, Python va robototexnika yo‘nalishlarida interaktiv darslar va real loyihalar.</p>
+</div>
+</article>
+<article class="about-team-highlight-card">
+<div class="about-team-highlight-icon">👨‍🏫</div>
+<div>
+<strong>50+ mentor va kuchli jamoa</strong>
+<p>Tajribali ustozlar, qo‘llab-quvvatlovchi muhit va o‘quvchini rivojlantiradigan metodika.</p>
+</div>
+</article>
+<article class="about-team-highlight-card">
+<div class="about-team-highlight-icon">✨</div>
+<div>
+<strong>Kreativ fikrlash va kelajak kasblari</strong>
+<p>Texnologiyani sevdiradigan, mustaqil fikrlash va innovatsion yondashuvni shakllantiradigan dastur.</p>
+</div>
+</article>
+</div>
+</div>
+<section class="ecosystem-fusion-section" id="pdp-ecosystem">
+<div class="fusion-section-head">
+<h2 class="stitle">Ta’lim yo‘lingizni PDP bilan davom ettiring</h2>
+<p class="ecosystem-subtext">PDP Ecosystem ichida maktab, bolalar uchun IT, intensiv akademiya va universitet yo‘nalishlari o‘zaro bog‘langan yagona rivojlanish zanjiri sifatida ishlaydi.</p>
+</div>
+<div class="fusion-ecosystem-scene" aria-label="PDP ekotizimi va ta’lim yo‘nalishlari">
+<div class="fusion-scene-glow fusion-glow-a"></div>
+<div class="fusion-scene-glow fusion-glow-b"></div>
+<div class="fusion-ring fusion-ring-a"></div>
+<div class="fusion-ring fusion-ring-b"></div>
+<div class="fusion-ring fusion-ring-c"></div>
+<svg aria-hidden="true" class="fusion-flow-network" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="fusionFlowLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00b8c8" stop-opacity="0.18"></stop>
+      <stop offset="0.52" stop-color="#00b8c8" stop-opacity="0.78"></stop>
+      <stop offset="1" stop-color="#19d66f" stop-opacity="0.35"></stop>
+    </linearGradient>
+    <linearGradient id="fusionFlowActive" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#79eef8"></stop>
+      <stop offset="0.5" stop-color="#18d67f"></stop>
+      <stop offset="1" stop-color="#00b8c8"></stop>
+    </linearGradient>
+    <radialGradient id="fusionPortFill" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff"></stop>
+      <stop offset="0.42" stop-color="#77edf8"></stop>
+      <stop offset="1" stop-color="#16cc72"></stop>
+    </radialGradient>
+    <filter id="fusionFlowGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="blur"></feGaussianBlur>
+      <feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+    </filter>
+  </defs>
+
+  <g class="fusion-flow-line fusion-flow-top">
+    <path id="fusionFlowTop" class="fusion-flow-depth" d="M500 460 C500 448 500 438 500 427"></path>
+    <path class="fusion-flow-main" d="M500 460 C500 448 500 438 500 427"></path>
+    <path class="fusion-flow-signal" d="M500 460 C500 448 500 438 500 427"></path>
+    <circle class="fusion-flow-packet" r="5" filter="url(#fusionFlowGlow)"><animateMotion dur="7.2s" repeatCount="indefinite"><mpath href="#fusionFlowTop"></mpath></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.16;.82;1" dur="7.2s" repeatCount="indefinite"></animate></circle>
+    <circle class="fusion-flow-packet fusion-flow-packet-secondary" r="3.5" filter="url(#fusionFlowGlow)"><animateMotion dur="7.2s" begin="-3.6s" repeatCount="indefinite"><mpath href="#fusionFlowTop"></mpath></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.16;.82;1" dur="7.2s" begin="-3.6s" repeatCount="indefinite"></animate></circle>
+  </g>
+
+  <g class="fusion-flow-line fusion-flow-right">
+    <path id="fusionFlowRight" class="fusion-flow-depth" d="M552 500 C625 500 708 500 786 500"></path>
+    <path class="fusion-flow-main" d="M552 500 C625 500 708 500 786 500"></path>
+    <path class="fusion-flow-signal" d="M552 500 C625 500 708 500 786 500"></path>
+    <circle class="fusion-flow-packet" r="5" filter="url(#fusionFlowGlow)"><animateMotion dur="7.8s" begin="-1.4s" repeatCount="indefinite"><mpath href="#fusionFlowRight"></mpath></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.16;.82;1" dur="7.8s" begin="-1.4s" repeatCount="indefinite"></animate></circle>
+    <circle class="fusion-flow-packet fusion-flow-packet-secondary" r="3.5" filter="url(#fusionFlowGlow)"><animateMotion dur="7.8s" begin="-5.1s" repeatCount="indefinite"><mpath href="#fusionFlowRight"></mpath></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.16;.82;1" dur="7.8s" begin="-5.1s" repeatCount="indefinite"></animate></circle>
+  </g>
+
+  <g class="fusion-flow-line fusion-flow-bottom">
+    <path id="fusionFlowBottom" class="fusion-flow-depth" d="M500 540 C500 552 500 562 500 573"></path>
+    <path class="fusion-flow-main" d="M500 540 C500 552 500 562 500 573"></path>
+    <path class="fusion-flow-signal" d="M500 540 C500 552 500 562 500 573"></path>
+    <circle class="fusion-flow-packet" r="5" filter="url(#fusionFlowGlow)"><animateMotion dur="7.5s" begin="-.7s" repeatCount="indefinite"><mpath href="#fusionFlowBottom"></mpath></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.16;.82;1" dur="7.5s" begin="-.7s" repeatCount="indefinite"></animate></circle>
+    <circle class="fusion-flow-packet fusion-flow-packet-secondary" r="3.5" filter="url(#fusionFlowGlow)"><animateMotion dur="7.5s" begin="-4.3s" repeatCount="indefinite"><mpath href="#fusionFlowBottom"></mpath></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.16;.82;1" dur="7.5s" begin="-4.3s" repeatCount="indefinite"></animate></circle>
+  </g>
+
+  <g class="fusion-flow-line fusion-flow-left">
+    <path id="fusionFlowLeft" class="fusion-flow-depth" d="M448 500 C375 500 292 500 214 500"></path>
+    <path class="fusion-flow-main" d="M448 500 C375 500 292 500 214 500"></path>
+    <path class="fusion-flow-signal" d="M448 500 C375 500 292 500 214 500"></path>
+    <circle class="fusion-flow-packet" r="5" filter="url(#fusionFlowGlow)"><animateMotion dur="8s" begin="-2.2s" repeatCount="indefinite"><mpath href="#fusionFlowLeft"></mpath></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.16;.82;1" dur="8s" begin="-2.2s" repeatCount="indefinite"></animate></circle>
+    <circle class="fusion-flow-packet fusion-flow-packet-secondary" r="3.5" filter="url(#fusionFlowGlow)"><animateMotion dur="8s" begin="-6s" repeatCount="indefinite"><mpath href="#fusionFlowLeft"></mpath></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.16;.82;1" dur="8s" begin="-6s" repeatCount="indefinite"></animate></circle>
+  </g>
+</svg>
+<span class="fusion-connector fusion-connector-top" aria-hidden="true"></span>
+<span class="fusion-connector fusion-connector-right" aria-hidden="true"></span>
+<span class="fusion-connector fusion-connector-bottom" aria-hidden="true"></span>
+<span class="fusion-connector fusion-connector-left" aria-hidden="true"></span>
+<div class="fusion-center-card">
+<svg aria-label="PDP EcoSystem" class="fusion-center-logo fusion-center-logo-inline" role="img" preserveAspectRatio="xMidYMid meet" viewBox="0.90 8.37 591.30 212.35" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(14 10)">
+    <circle class="eco-logo-core" cx="100" cy="105" r="22"/>
+    <g class="eco-logo-dots">
+      <circle cx="100" cy="18" r="12"/><circle cx="100" cy="192" r="12"/><circle cx="13" cy="105" r="12"/><circle cx="187" cy="105" r="12"/>
+      <circle cx="38" cy="43" r="11"/><circle cx="162" cy="43" r="11"/><circle cx="38" cy="167" r="11"/><circle cx="162" cy="167" r="11"/>
+      <circle cx="66" cy="26" r="9"/><circle cx="134" cy="26" r="9"/><circle cx="66" cy="184" r="9"/><circle cx="134" cy="184" r="9"/>
+      <circle cx="21" cy="70" r="9"/><circle cx="179" cy="70" r="9"/><circle cx="21" cy="140" r="9"/><circle cx="179" cy="140" r="9"/>
+      <circle cx="67" cy="72" r="8"/><circle cx="133" cy="72" r="8"/><circle cx="67" cy="138" r="8"/><circle cx="133" cy="138" r="8"/>
+      <circle cx="49" cy="105" r="8"/><circle cx="151" cy="105" r="8"/><circle cx="100" cy="54" r="8"/><circle cx="100" cy="156" r="8"/>
+    </g>
+    <g class="eco-logo-lines" fill="none" stroke-width="3">
+      <path d="M100 40v38M100 132v38M35 105h38M127 105h38M54 59l27 27M119 124l27 27M54 151l27-27M119 86l27-27"/>
+    </g>
+  </g>
+  <g class="eco-logo-words" font-family="Arial, Helvetica, sans-serif">
+    <text class="eco-logo-pdp" x="235" y="92" font-size="76" font-weight="700">PDP</text>
+    <text class="eco-logo-system" x="235" y="177" font-size="72" font-weight="400" letter-spacing="-2">EcoSystem</text>
+  </g>
+</svg>
+</div>
+<a class="fusion-track-card fusion-card-top" href="https://pdpu.uz/" rel="noopener noreferrer" target="_blank">
+<div class="fusion-card-browser fusion-card-browser-branded">
+<img decoding="async" alt="PDP University" class="fusion-browser-logo fusion-browser-logo-university" src="static/img/brand-svg/pdp-university-logo-eco.svg"/>
+<small>pdpu.uz</small>
+</div>
+<div class="fusion-card-preview fusion-card-preview-university">
+<div class="fusion-preview-university-head">
+<img decoding="async" alt="PDP University" class="fusion-preview-mini-logo fusion-preview-mini-logo-university" src="static/img/brand-svg/pdp-university-logo-eco.svg"/>
+<span class="fusion-preview-outline-btn">Ariza topshirish</span>
+</div>
+<div class="fusion-preview-university-copy">
+<h3>O‘zbekistondagi xalqaro IT universiteti talabasi bo‘ling!</h3>
+<div class="fusion-preview-primary-btn">Ariza topshirish</div>
+</div>
+<div class="fusion-preview-university-orbit">
+<div class="fusion-preview-university-orbit-inner">Ariza topshirish</div>
+</div>
+</div>
+<div class="fusion-card-body">
+<div aria-label="PDP University ko‘rsatkichlari" class="fusion-track-highlight fusion-track-highlight-university">
+<span>Oliy ta’lim</span>
+<span>5000+ bitiruvchi</span>
+</div>
+<p class="fusion-track-copy">Xalqaro standartlarga mos, zamonaviy IT universiteti va chuqur akademik tayyorgarlik.</p>
+</div>
+</a>
+<a class="fusion-track-card fusion-card-left" href="https://oldschool.pdp.uz/" rel="noopener noreferrer" target="_blank">
+<div class="fusion-card-browser"><span></span><span></span><span></span><small>oldschool.pdp.uz</small></div>
+<div class="fusion-card-preview">
+<img alt="PDP School preview" loading="lazy" decoding="async" src="static/img/site-previews/pdp-school-real.webp"/>
+</div>
+<div class="fusion-card-body">
+<img decoding="async" alt="PDP School" class="fusion-track-logo fusion-track-logo-school" src="static/img/brand-svg/pdp-school-logo-eco.svg"/>
+<p class="fusion-track-copy">IT, ingliz tili va matematika bilan boyitilgan xususiy maktab va xavfsiz muhit.</p>
+<div class="fusion-track-tags"><span>5–11-sinf</span><span>IT maktab</span></div>
+</div>
+</a>
+<a class="fusion-track-card fusion-card-right" href="https://pdpa.uz/" rel="noopener noreferrer" target="_blank">
+<div class="fusion-card-browser"><span></span><span></span><span></span><small>pdpa.uz</small></div>
+<div class="fusion-card-preview">
+<img alt="PDP Academy preview" loading="lazy" decoding="async" src="static/img/site-previews/pdp-academy-real.webp"/>
+</div>
+<div class="fusion-card-body">
+<img decoding="async" alt="PDP Academy" class="fusion-track-logo fusion-track-logo-academy" src="static/img/brand-svg/pdp-academy-logo-eco.svg"/>
+<p class="fusion-track-copy">Natijaga yo‘naltirilgan intensiv dasturlar, amaliy kurslar va karyeraga tayyorlov.</p>
+<div class="fusion-track-tags"><span>IT karyera</span><span>Amaliy kurslar</span></div>
+</div>
+</a>
+<a class="fusion-track-card fusion-card-bottom fusion-card-current" href="index.html">
+<div class="fusion-card-browser fusion-card-browser-junior fusion-card-browser-branded">
+<img decoding="async" alt="PDP Junior" class="fusion-browser-logo fusion-browser-logo-junior" src="static/img/brand-svg/pdp-junior-logo-eco.svg"/>
+<small>pdpjunior.uz</small>
+</div>
+<div class="fusion-card-preview fusion-card-preview-junior fusion-card-preview-junior-pro">
+<div class="fusion-junior-hero-copy">
+<div class="fusion-junior-kicker">BEPUL KONSULTATSIYA</div>
+<h3>Farzandingiz IT olamiga PDP Junior bilan qadam qo‘ysin!</h3>
+<p>Scratch, Python, Frontend va Robototexnika bo‘yicha zamonaviy, qiziqarli va amaliy ta’lim.</p>
+<div class="fusion-junior-actions"><span class="fusion-junior-action-primary">Kursga yozilish</span><span class="fusion-junior-action-secondary">AI bilan suhbat</span></div>
+<div class="fusion-junior-stats"><b>5000+ o‘quvchi</b><b>50 mentor</b><b>6 filial</b></div>
+</div>
+<div class="fusion-junior-side-panel">
+<div class="fusion-junior-side-badge">PDP Junior</div>
+<h4>Farzandingiz bugundan kelajak yetakchisiga aylansin</h4>
+<p>Texnologiya orqali liderlik, jamoaviy ish va nutq mahoratini rivojlantiramiz.</p>
+<div class="fusion-junior-form-line"></div>
+<div class="fusion-junior-form-line"></div>
+<div class="fusion-junior-form-button">Jo‘natish</div>
+</div>
+</div>
+<div class="fusion-card-body">
+<div aria-label="PDP Junior ko‘rsatkichlari" class="fusion-track-highlight fusion-track-highlight-junior">
+<span>Bolalar uchun IT</span>
+<span>5000+ bitiruvchi</span>
+</div>
+<p class="fusion-track-copy">Bolalar uchun qiziqarli, kreativ va amaliy IT ta’limi — texnologiyaga ishonchli start.</p>
+</div>
+</a>
+</div>
+<div class="fusion-mobile-carousel" id="fusionMobileCarousel" aria-label="PDP Ecosystem mobil karuseli">
+  <div class="fusion-mobile-viewport">
+    <div class="fusion-mobile-track" id="fusionMobileTrack" tabindex="0"></div>
+    <button class="fusion-mobile-arrow fusion-mobile-arrow-prev" id="fusionMobilePrev" type="button" aria-label="Oldingi yo‘nalish"><span aria-hidden="true">‹</span></button>
+    <button class="fusion-mobile-arrow fusion-mobile-arrow-next" id="fusionMobileNext" type="button" aria-label="Keyingi yo‘nalish"><span aria-hidden="true">›</span></button>
+  </div>
+  <div class="fusion-mobile-dots" id="fusionMobileDots" aria-label="PDP Ecosystem navigatsiyasi"></div>
+</div>
+</div>
+</section>
+</div>
+</section>
+<!-- FOOTER -->
+</main><footer id="site-footer">
+<div class="fgrid">
+<div class="fbrand"><a aria-label="PDP Junior bosh sahifasi" class="footer-logo footer-brand-lockup" href="index.html"><img decoding="async" alt="PDP Junior" class="footer-wordmark" src="static/img/pdp-junior-logo-on-dark.png"/></a><p>Bolalar uchun IT va robototexnika bo‘yicha zamonaviy akademiya. 5,000+ o'quvchi, 50+ mentor, bir nechta filial.</p><div class="fsocials"><a aria-label="Telefon qilish" class="sbtn social-link" href="tel:+998787777477">☎️</a><a aria-label="Telegram" class="sbtn social-link" href="https://t.me/pdp_junior" rel="noopener noreferrer" target="_blank">✈️</a></div></div>
+<div class="fcol"><h4>Kurslar</h4><ul>
+<li><a href="index.html#courses">Scratch</a></li><li><a href="index.html#courses">Python</a></li>
+<li><a href="index.html#courses">Frontend</a></li><li><a href="index.html#courses">Robototexnika</a></li>
+</ul></div>
+<div class="fcol"><h4>Kompaniya</h4><ul>
+<li><a aria-current="page" href="about.html">Biz haqimizda</a></li><li><a href="heroes.html">Oy qahramonlari</a></li><li><a href="index.html#teachers">Mentorlar</a></li>
+<li><a href="index.html#portfolio">Portfolio</a></li>
+<li><a href="gallery.html">Galereya</a></li><li><a href="index.html#branches">Filiallar</a></li>
+<li><a href="contact.html">Bog'lanish</a></li>
+</ul></div>
+<div class="fcol"><h4>Aloqa</h4><ul>
+<li><a href="tel:+998787777477">+998 78 777-74-77</a></li>
+<li><a href="https://t.me/pdp_junior" rel="noopener noreferrer" target="_blank">Telegram: @pdp_junior</a></li>
+<li><span style="color:rgba(255,255,255,.76);font-weight:700">Ish vaqti: 09:00–18:00</span></li>
+</ul></div>
+</div>
+<div class="fbot"><p>© <span data-current-year="">2026</span> PDP JUNIOR. Barcha huquqlar himoyalangan. 💛</p><p>Privacy Policy · Foydalanish shartlari</p></div>
+</footer>
+<!-- AI FAB -->
+<button aria-controls="chatwin" aria-expanded="false" aria-label="PDP Junior robot yordamchi" class="pdp-robot-fab" id="fab" onclick="toggleChat()" type="button">
+<span class="robot-antenna"><i></i></span>
+<span class="robot-logo-head">
+<span class="robot-head-ring"></span>
+<img decoding="async" alt="PDP Junior logo belgisi" src="static/img/pdp-junior-icon.png"/>
+</span>
+<span class="robot-body">
+<span class="robot-arm left"></span>
+<span class="robot-arm right"></span>
+<span class="robot-core"></span>
+<span class="robot-leg left"></span>
+<span class="robot-leg right"></span>
+</span>
+<span class="robot-shadow"></span>
+</button>
+<div aria-hidden="true" aria-live="polite" id="chatwin">
+<div class="chdr"><div class="chdri"><div class="chav robot-chat-avatar"><img decoding="async" alt="" src="static/img/pdp-junior-icon.png"/></div><div><div class="cname">PDP Junior yordamchi</div><div class="cst"><span class="stdot"></span>Online</div></div></div><button aria-label="AI oynasini yopish" class="cx" onclick="toggleChat()" type="button">✕</button></div>
+<div class="cmsgs" id="chat-msgs"><div class="cmsg bot"><div class="mav robot-msg-avatar"><img decoding="async" alt="" src="static/img/pdp-junior-icon.png"/></div><div class="mbub">Assalomu alaykum! 👋 Kurslar, narxlar yoki manzil haqida savollaringizga javob beraman!</div></div></div>
+<div class="qrps" id="qrps">
+<button class="qr" onclick="sendQuick(this.textContent)" type="button">📚 Kurslar</button>
+<button class="qr" onclick="sendQuick(this.textContent)" type="button">💰 Narxlar</button>
+<button class="qr" onclick="sendQuick(this.textContent)" type="button">📍 Manzil</button>
+<button class="qr" onclick="sendQuick(this.textContent)" type="button">✍️ Yozilish</button>
+</div>
+<div class="cinp"><input aria-label="Yordamchiga xabar yozish" id="chat-input" onkeydown="if(event.key==='Enter')sendChat()" placeholder="Xabar yozing... 💬" type="text"/><button aria-label="Xabar yuborish" class="csend" onclick="sendChat()" type="button">➤</button></div>
+</div>
+<!-- ARIZA MODAL -->
+<div aria-modal="true" class="mov" id="ariza-modal" role="dialog" style="display:none">
+<div class="modal" style="max-width:460px">
+<button aria-label="Oynani yopish" class="mx" onclick="closeAriza()" type="button">✕</button>
+<div id="ariza-content">
+<!-- Ariza shakli -->
+<div id="ariza-form-block">
+<div style="font-size:2.5rem;text-align:center;margin-bottom:8px">📝</div>
+<h2 style="font-family:var(--fh);font-size:1.5rem;margin-bottom:5px;text-align:center">Ariza qoldirish</h2>
+<p style="color:var(--txd);font-size:.875rem;font-weight:600;margin-bottom:22px;text-align:center">Ma'lumotlaringizni qoldiring — biz siz bilan bog'lanamiz!</p>
+<div class="fg"><label for="ariza-ism" style="display:block;font-size:.85rem;font-weight:800;margin-bottom:7px;color:var(--txd)">Ismingiz *</label>
+<input autocomplete="name" class="form-inp" id="ariza-ism" oninput="clearArizaErr()" placeholder="Ism va familiya" type="text"/></div>
+<div class="fg"><label for="ariza-tel" style="display:block;font-size:.85rem;font-weight:800;margin-bottom:7px;color:var(--txd)">Telefon *</label>
+<input autocomplete="tel" class="form-inp" id="ariza-tel" inputmode="tel" oninput="clearArizaErr()" placeholder="+998 90 123 45 67" type="tel"/></div>
+<div class="fg"><label for="ariza-kurs" style="display:block;font-size:.85rem;font-weight:800;margin-bottom:7px;color:var(--txd)">Qiziqadigan kurs</label>
+<select class="form-inp" id="ariza-kurs">
+<option value="">— Kursni tanlang —</option>
+<option>Scratch</option><option>Python</option>
+<option>Frontend</option><option>Robototexnika</option>
+</select>
+</div>
+<div id="ariza-err" style="display:none;color:#be123c;font-size:.82rem;font-weight:700;margin-bottom:10px;background:var(--pkl);padding:8px 12px;border-radius:8px">⚠️ Xatolik</div>
+<button class="btn btn-f" id="ariza-btn" onclick="submitAriza()" style="width:100%;padding:14px;font-size:1rem;border-radius:50px" type="button">📨 Ariza yuborish</button>
+<p style="text-align:center;margin-top:14px;font-size:.8rem;color:var(--txm);font-weight:600">Biz 09:00 dan 18:00 gacha bog'lanamiz 📞</p>
+</div>
+</div>
+</div>
+</div>
+<!-- RAHMAT MODAL -->
+<div aria-modal="true" class="mov" id="rahmat-modal" role="dialog" style="display:none">
+<div class="modal" style="max-width:440px;text-align:center">
+<button aria-label="Oynani yopish" class="mx" onclick="closeRahmat()" type="button">✕</button>
+<div style="font-size:3.5rem;margin-bottom:10px">🎉</div>
+<div style="display:flex;justify-content:center;gap:6px;font-size:1.5rem;margin-bottom:16px">⭐⭐⭐</div>
+<h2 style="font-family:var(--fh);font-size:1.6rem;margin-bottom:10px;color:var(--tx)">Rahmat, <span id="rahmat-ism" style="color:var(--yd)">do'stim</span>!</h2>
+<p style="color:var(--txd);font-size:.95rem;font-weight:600;line-height:1.7;margin-bottom:20px">Arizangiz muvaffaqiyatli qabul qilindi! 🎓<br/>Tez orada siz bilan bog'lanamiz.</p>
+<!-- Kutish kartochkasi -->
+<div style="background:linear-gradient(135deg,var(--y),var(--or));border-radius:20px;padding:22px 20px;margin-bottom:20px;box-shadow:0 8px 28px rgba(251,191,36,.4)">
+<div style="font-size:1.4rem;margin-bottom:8px">📅</div>
+<div style="font-family:var(--fh);font-size:1.2rem;color:#fff;margin-bottom:8px">Sizni kutamiz!</div>
+<div style="color:rgba(255,255,255,.95);font-size:.95rem;font-weight:700;line-height:1.7">
+        ⏰ Ertaga <strong>soat 09:00</strong> dan<br/>
+<strong>kechki 18:00</strong> gacha<br/>
+        farzandingiz bilan keling! 👨‍👩‍👧
+      </div>
+<div style="background:rgba(255,255,255,.2);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:.84rem;color:#fff;font-weight:700">
+        📍 Eng yaqin filialni tanlang
+      </div>
+</div>
+<div style="display:flex;gap:8px;justify-content:center;margin-bottom:16px;flex-wrap:wrap">
+<div style="background:var(--grl);border:2px solid var(--gr);border-radius:50px;padding:6px 14px;font-size:.76rem;font-weight:800;color:#065f46">✅ Bepul konsultatsiya</div>
+<div style="background:var(--bll);border:2px solid var(--bl);border-radius:50px;padding:6px 14px;font-size:.76rem;font-weight:800;color:#0369a1">📚 Sinov darsi</div>
+<div style="background:var(--pul);border:2px solid var(--pu);border-radius:50px;padding:6px 14px;font-size:.76rem;font-weight:800;color:#7c3aed">🎁 Sovg'a</div>
+</div>
+<p style="font-size:.88rem;font-weight:700;color:var(--txd)">Kuniz xayrli o'tsin! ☀️</p>
+<button class="btn btn-f" onclick="closeRahmat()" style="margin-top:16px;width:100%;padding:13px;font-size:.95rem;border-radius:50px" type="button">🏠 Bosh sahifaga qaytish</button>
+<p id="rahmat-cd" style="font-size:.76rem;color:var(--txm);margin-top:10px;font-weight:600">Bu oyna <span id="cd-sec" style="color:var(--yd);font-weight:800">10</span> soniyadan keyin yopiladi</p>
+</div>
+</div>
+<!-- TEACHER MODAL -->
+<div aria-modal="true" class="mov" id="tmod" role="dialog"><div class="modal tmod"><button aria-label="Oynani yopish" class="mx" onclick="document.getElementById('tmod').classList.remove('open')" type="button">✕</button><div id="tmod-content"></div></div></div>
+<div aria-modal="true" class="mov" id="cmod" role="dialog"><div class="modal" style="max-width:520px"><button aria-label="Oynani yopish" class="mx" onclick="document.getElementById('cmod').classList.remove('open')" type="button">✕</button><div id="cmod-content"></div></div></div>
+<script src="static/js/config.js?v=10.2"></script>
+<script src="static/js/api-client.js?v=10"></script>
+<script src="static/js/main.js?v=10.2"></script>
+<script src="static/js/site.js?v=10"></script><script src="static/js/portal-settings.js?v=10"></script><script src="static/js/global-controls.js?v=10"></script><script src="static/js/about-page.js?v=10"></script></body>
+</html>

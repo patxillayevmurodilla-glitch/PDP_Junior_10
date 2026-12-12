@@ -1,0 +1,13 @@
+# Netlify xavfsizlik sarlavhalari (https://docs.netlify.com/routing/headers/).
+# Backend manzili o'zgarsa connect-src dagi manzilni ham static/js/config.js
+# bilan birga yangilang.
+#
+# script-src da 'unsafe-inline' hozircha zarur: HTML'da onclick="..." kabi
+# inline handlerlar ko'p. Ular olib tashlangach 'unsafe-inline' ni o'chiring.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; frame-src https:; connect-src 'self' https://2-31-61-139.sslip.io; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
